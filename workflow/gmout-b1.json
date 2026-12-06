@@ -170,7 +170,10 @@
         896
       ],
       "alwaysOutputData": true,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
@@ -257,7 +260,10 @@
         896
       ],
       "alwaysOutputData": true,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
@@ -343,24 +349,27 @@
         800
       ],
       "alwaysOutputData": true,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
-        "model": "anthropic/claude-sonnet-4.6",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
-          "maxTokens": 4000
+          "temperature": 0.2,
+          "maxOutputTokens": 8192
         }
       },
-      "id": "27c1192f-2da2-4edd-9aab-1767159912d9",
-      "name": "OpenRouter Chat Model",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "714f57bf-ac79-48f6-885d-9e264ffc2357",
+      "name": "Gemini - Decision Maker Filter",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
       "position": [
         5904,
         1024
-      ],
-      "disabled": true
+      ]
     },
     {
       "parameters": {
@@ -1308,23 +1317,27 @@
         800
       ],
       "id": "9b902f47-7fd9-44e6-8bc5-c138704a1bef",
-      "name": "Messages Generation"
+      "name": "Messages Generation",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
-        "model": "anthropic/claude-sonnet-4.6",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
-          "maxTokens": 4000
+          "temperature": 0.7,
+          "maxOutputTokens": 8192
         }
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "b5d97f4b-41f8-4c50-af04-08a024e2c312",
+      "name": "Gemini - Message Writer",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
       "position": [
         8368,
         1024
-      ],
-      "id": "4701886c-f993-40ce-bc11-96af157235a8",
-      "name": "OpenRouter Chat Model1"
+      ]
     },
     {
       "parameters": {
@@ -1584,19 +1597,22 @@
       "position": [
         3152,
         896
-      ]
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
-        "model": "google/gemini-3.8-flash",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
           "temperature": 0
         }
       },
-      "id": "082b1d29-404f-402e-a0a5-245ad8fc6a9c",
-      "name": "OpenRouter - Revenue Extractor",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "0a47e442-a0fa-47e6-895c-f1dc57320b80",
+      "name": "Gemini - Revenue Extractor",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
       "position": [
         3232,
         1120
@@ -1604,15 +1620,15 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-3.8-flash",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
           "temperature": 0
         }
       },
-      "id": "0243a5cf-b683-4b64-9d40-abb7ea8b0795",
-      "name": "OpenRouter - Company Summary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "f49bbc85-f756-4273-a28d-cd2dddf7bf00",
+      "name": "Gemini - Company Summary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
       "position": [
         2432,
         1120
@@ -1620,15 +1636,15 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-3.8-flash",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
           "temperature": 0
         }
       },
-      "id": "41d7ace6-8fb8-45fd-810c-985463e4bff8",
-      "name": "OpenRouter - ICP",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "e1e9ec2b-4b43-48cb-bb65-99b5ea943944",
+      "name": "Gemini - ICP Check",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
       "position": [
         4480,
         1120
@@ -2193,17 +2209,6 @@
         ]
       ]
     },
-    "OpenRouter Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Filter-Qualified-Decision-Makers",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Structured Output Parser": {
       "ai_outputParser": [
         [
@@ -2354,17 +2359,6 @@
         ]
       ]
     },
-    "OpenRouter Chat Model1": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Messages Generation",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Update Messages to the lead sheet": {
       "main": [
         [
@@ -2404,39 +2398,6 @@
           {
             "node": "Parse Revenue JSON",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenRouter - Revenue Extractor": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Extract Revenue & Funding",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenRouter - ICP": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "ICP Gateway",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenRouter - Company Summary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Company Information Summary",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -2637,6 +2598,61 @@
           {
             "node": "Lead Sheet Update",
             "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Company Summary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Company Information Summary",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Revenue Extractor": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Revenue & Funding",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - ICP Check": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ICP Gateway",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Decision Maker Filter": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Filter-Qualified-Decision-Makers",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini - Message Writer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Messages Generation",
+            "type": "ai_languageModel",
             "index": 0
           }
         ]

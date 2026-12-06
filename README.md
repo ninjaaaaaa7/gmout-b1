@@ -57,7 +57,7 @@ Companies come from Crustdata or from the sheet you provide. They are business d
 
 ## Setup
 
-You need: n8n (cloud or self-hosted, version 1.x), a Google account, and API keys for OpenRouter, Apify and Crustdata.
+You need: n8n (cloud or self-hosted), a Google account, and API keys for Google Gemini ([free from AI Studio](https://aistudio.google.com/apikey)), Apify and Crustdata.
 
 1. **Import the workflow.** In n8n: *Workflows → Import from file →* [`workflow/gmout-b1.json`](workflow/gmout-b1.json).
 2. **Make the sheet.** Create a Google Sheet with two tabs, named exactly `Companies` and `Leads`. Paste the header rows from [`templates/Companies.csv`](templates/Companies.csv) and [`templates/Leads.csv`](templates/Leads.csv) into row 1 of each tab. You can start with an empty Companies tab and let Crustdata fill it, or add your own companies (at least `Lead ID`, `Name` and `Domain`).
@@ -66,9 +66,9 @@ You need: n8n (cloud or self-hosted, version 1.x), a Google account, and API key
 
    | Credential | Used by |
    |---|---|
-   | Google Sheets OAuth2 | every Sheets node |
+   | Google Sheets (OAuth2, or a Service Account with the sheet shared to it as Editor) | every Sheets node |
    | Google Drive OAuth2 | Get Growthmak ICP Information (or share the doc as "anyone with the link" and remove the credential) |
-   | OpenRouter | all LLM steps |
+   | Google Gemini (PaLM) API | the five Gemini model nodes |
    | Apify | Full Website Fetch, Revenue & Funding Web Search (and the LinkedIn scrapers in real mode) |
    | Header Auth for Crustdata: name `authorization`, value `Bearer <your key>` | Crustdata Company Search |
 
@@ -130,9 +130,12 @@ python tools/sanitize.py my-export.json workflow/gmout-b1.json
   - `apify/website-content-crawler` for the website crawl
   - `apify/rag-web-browser` for the revenue and funding web search
   - LinkedIn actors in real mode only
-- **[OpenRouter](https://openrouter.ai):**
-  - `google/gemini-3.8-flash` for the summary, revenue extraction and ICP check
-  - `anthropic/claude-sonnet-4.6` for choosing the decision maker and drafting messages
+- **[Google Gemini API](https://ai.google.dev):** `gemini-3.8-flash` for all five AI steps:
+  - company summary
+  - revenue and funding extraction
+  - ICP check
+  - choosing the decision maker
+  - drafting messages
 - **Google Sheets / Google Docs:** the lead database and the ICP document
 
 ## Limitations
