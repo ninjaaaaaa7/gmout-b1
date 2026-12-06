@@ -1,0 +1,2654 @@
+{
+  "name": "GMOUT B1: from company list to outreach drafts",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "GM-Lead-Nurturing",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Lead List Link",
+              "placeholder": "https://docs.google.com/spreadsheets/d/.../edit",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "New companies to find",
+              "fieldType": "number",
+              "placeholder": "0 = only use the companies already in my sheet (max 50)"
+            },
+            {
+              "fieldLabel": "What kind of companies?",
+              "placeholder": "e.g. B2B SaaS, D2C skincare brand, IT consulting"
+            },
+            {
+              "fieldLabel": "Countries",
+              "placeholder": "India, United Arab Emirates, United States, United Kingdom"
+            },
+            {
+              "fieldLabel": "Which companies to process",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Only companies not checked yet"
+                  },
+                  {
+                    "option": "All companies in the sheet"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "People data",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Synthetic people (demo, safe to share)"
+                  },
+                  {
+                    "option": "Real LinkedIn data (Apify scrapers)"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "883b8bd1-1c9f-43ac-b3c6-5203ecb3c55b"
+        },
+        "formDescription": "Paste your lead sheet link. To find new companies first, enter how many; they are added to the Companies tab and then researched like the rest."
+      },
+      "id": "9c3efeea-f65e-4fc4-8ed6-fcec3a968044",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -768,
+        1024
+      ],
+      "webhookId": "883b8bd1-1c9f-43ac-b3c6-5203ecb3c55b"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "={{ ($('On form submission').first().json[\"Lead List Link\"] || \"\").match(/\\/d\\/([a-zA-Z0-9-_]+)/)?.[1] }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "options": {}
+      },
+      "id": "4b04dc4b-7432-4b39-8368-64f01f7e92c2",
+      "name": "Get Lead List",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        992,
+        1024
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style='font-family:Inter,Arial,sans-serif;text-align:center;padding:40px;max-width:600px;margin:0 auto;'><h1 style='color:#111;margin:0 0 12px;'>Lead Enrichment Complete</h1><p style='color:#444;font-size:16px;line-height:1.5;margin:0 0 24px;'>Decision Makers have been added to the Google Sheet.</p></div>"
+      },
+      "id": "6bff7ee9-cabe-4710-bf5a-f50915562533",
+      "name": "Form",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1904,
+        704
+      ],
+      "webhookId": "4be6ba7d-e23b-4208-8ffd-a17857b93110"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "aYG0l9s7dbB7j3gbS",
+          "mode": "list",
+          "cachedResultName": "Website Content Crawler (apify/website-content-crawler)"
+        },
+        "customBody": "={\n  \"aggressivePrune\": false,\n  \"blockMedia\": true,\n  \"clickElementsCssSelector\": \"[aria-expanded=\\\"false\\\"]\",\n  \"clientSideMinChangePercentage\": 15,\n  \"crawlerType\": \"playwright:chrome\",\n  \"debugLog\": false,\n  \"debugMode\": false,\n  \"dynamicContentWaitSecs\": 15,\n  \"excludeUrlGlobs\": [\n    {\"glob\": \"**/cart*\"},\n    {\"glob\": \"**/checkout*\"},\n    {\"glob\": \"**/account*\"},\n    {\"glob\": \"**/login*\"},\n    {\"glob\": \"**/career*/**\"},\n    {\"glob\": \"**/job*/**\"},\n    {\"glob\": \"/vacancies/\"}\n  ],\n  \"expandIframes\": true,\n  \"htmlTransformer\": \"readableText\",\n  \"ignoreCanonicalUrl\": false,\n  \"ignoreHttpsErrors\": true,\n  \"initialConcurrency\": 0,\n  \"keepUrlFragments\": false,\n  \"maxConcurrency\": 10,\n  \"maxCrawlDepth\": 3,\n  \"maxCrawlPages\": 15,\n  \"maxRequestRetries\": 3,\n  \"maxResults\": 15,\n  \"maxScrollHeightPixels\": 5000,\n  \"maxSessionRotations\": 10,\n  \"minFileDownloadSpeedKBps\": 128,\n  \"proxyConfiguration\": {\"useApifyProxy\": true},\n  \"readableTextCharThreshold\": 20,\n  \"removeCookieWarnings\": true,\n  \"removeElementsCssSelector\": \"script, style, noscript\",\n  \"renderingTypeDetectionPercentage\": 10,\n  \"requestTimeoutSecs\": 120,\n  \"respectRobotsTxtFile\": false,\n  \"reuseStoredDetectionResults\": false,\n  \"saveFiles\": false,\n  \"saveHtml\": true,\n  \"saveHtmlAsFile\": false,\n  \"saveMarkdown\": true,\n  \"saveScreenshots\": false,\n  \"signHttpRequests\": false,\n  \"startUrls\": [{\"url\": \"https://{{ $json.Domain.replace(/^https?:\\/\\//, '').replace(/\\/$/, '') }}\", \"method\": \"GET\"}],\n  \"storeSkippedUrls\": false,\n  \"useLlmsTxt\": false,\n  \"useSitemaps\": true,\n  \"includeUrlGlobs\": [],\n  \"customHttpHeaders\": {},\n  \"waitForSelector\": \"\",\n  \"softWaitForSelector\": \"\",\n  \"pageFunction\": \"\",\n  \"keepElementsCssSelector\": \"\"\n}",
+        "memory": 4096
+      },
+      "id": "f800eeda-23ff-4b4b-8489-fd7b997d8398",
+      "name": "Full Website Fetch",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        1904,
+        896
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "cda2458b-62d4-4323-84c4-467283481859",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2128,
+        896
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extract structured business information from the website content below.\n\nCompany Name: {{ $('Loop Over Items').item.json.Name }}\nDomain: {{ $('Loop Over Items').item.json.Domain }}\nLead ID: {{ $('Loop Over Items').item.json['Lead ID'] }}\nLinkedIn Description: {{ $('Loop Over Items').item.json.Description }}\n\nCrawled Pages:\n{{ $json.data ? $json.data.map(page => page.markdown || '').join('\\n\\n---\\n\\n') : 'NO_CRAWL_DATA' }}\n\nReturn JSON with EXACTLY these keys:\n{\"lead_id\":\"\",\"company_name\":\"\",\"domain\":\"\",\"one_liner\":\"\",\"detailed_summary\":\"\",\"industries\":[],\"b2b_or_b2c\":\"\",\"headquartered_in\":\"\",\"countries_served\":[],\"employee_count\":\"\",\"revenue\":\"\",\"funding\":\"\",\"services\":[],\"products\":[],\"stated_usps\":[],\"technology_stack\":[],\"key_personnel\":[{\"name\":\"\",\"role\":\"\"}],\"ecommerce_platform\":\"\",\"crawl_status\":\"SUCCESS|PARTIAL|BLOCKED_OR_EMPTY\",\"pages_analyzed\":0}\nIf no crawl data, use the LinkedIn Description to infer fields and set crawl_status to BLOCKED_OR_EMPTY.\nNot found = NOT_FOUND for strings, [] for arrays. Return ONLY JSON. No markdown fences.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a B2B Business Intelligence Extractor. Extract structured info into the exact JSON schema provided. ZERO HALLUCINATION. If crawl data is missing, infer conservatively from the LinkedIn Description only. Return ONLY valid JSON, no markdown fences."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "3a66a00e-4cd9-425e-a3ce-c6c5e5b8229b",
+      "name": "Company Information Summary",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        2352,
+        896
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const NF = 'NOT_FOUND';\nconst isEmpty = (v) => v === null || v === undefined || v === '' || v === 'null' || (typeof v === 'string' && v.trim().toUpperCase() === 'NOT_FOUND');\nconst safeStr = (v) => (isEmpty(v) ? NF : String(v).trim());\nconst joinArr = (arr, max) => { if (!Array.isArray(arr)) return NF; const cleaned = arr.filter(x => !isEmpty(x)).map(x => typeof x === 'string' ? x.trim() : (x && typeof x === 'object' ? (x.name || x.title || JSON.stringify(x)) : String(x))).filter(Boolean); if (cleaned.length === 0) return NF; return (max ? cleaned.slice(0, max) : cleaned).join(', '); };\nconst stripFences = (text) => { let t = String(text || '').trim(); if (t.startsWith('\\`\\`\\`json')) t = t.slice(7).trim(); else if (t.startsWith('\\`\\`\\`')) t = t.slice(3).trim(); if (t.endsWith('\\`\\`\\`')) t = t.slice(0, -3).trim(); return t; };\nconst extractJsonBlock = (text) => { const first = text.indexOf('{'); const last = text.lastIndexOf('}'); if (first === -1 || last === -1 || last <= first) return text; return text.slice(first, last + 1); };\nconst coalesce = (obj, ...keys) => { for (const k of keys) { const v = obj[k]; if (!isEmpty(v)) return v; } return NF; };\nconst flattenServices = (raw) => { if (!Array.isArray(raw)) return []; const out = []; for (const item of raw) { if (typeof item === 'string' && !isEmpty(item)) { out.push(item.trim()); continue; } if (item && typeof item === 'object') { if (Array.isArray(item.offerings)) { const cat = item.category || item.name || ''; for (const o of item.offerings) { if (!isEmpty(o)) out.push(cat ? cat + ': ' + o : String(o).trim()); } continue; } const n = item.name || item.title || item.service || ''; const d = item.description || item.desc || ''; if (!isEmpty(n)) out.push(d ? n + ' - ' + d : String(n).trim()); } } return out.filter(Boolean); };\nconst flattenProducts = (raw) => { if (!Array.isArray(raw)) return []; const out = []; for (const item of raw) { if (typeof item === 'string' && !isEmpty(item)) { out.push(item.trim()); continue; } if (item && typeof item === 'object') { const n = item.name || item.title || item.product || ''; const d = item.description || item.desc || ''; const pr = item.price || item.pricing || ''; const parts = [n, pr ? '(' + pr + ')' : '', d].filter(Boolean); if (parts.length) out.push(parts.join(' ')); } } return out.filter(Boolean); };\nlet inputJson = {};\ntry { inputJson = $input.first().json || {}; } catch (_) { inputJson = {}; }\nconst rawText = inputJson.text || inputJson.output || inputJson.content || '';\nconst leadId = $('Loop Over Items').item.json['Lead ID'] || NF;\nconst companyName = $('Loop Over Items').item.json.Name || NF;\nconst domain = $('Loop Over Items').item.json.Domain || NF;\nconst crmRevenue = $('Loop Over Items').item.json.Revenue || NF;\nconst crmFunding = $('Loop Over Items').item.json.Funding || NF;\nconst crmSize = $('Loop Over Items').item.json.Size || NF;\nconst crmIndustry = $('Loop Over Items').item.json['Primary Industry'] || NF;\nconst crmDesc = $('Loop Over Items').item.json.Description || NF;\nlet parsed = null; let parseStatus = 'SUCCESS'; let parseError = '';\ntry { parsed = JSON.parse(extractJsonBlock(stripFences(rawText))); } catch (err) { try { const fixed = stripFences(rawText).replace(/(\\s*[}\\]])/g, '$1').replace(/[\\u0000-\\u001F\\u007F]+/g, ' '); parsed = JSON.parse(extractJsonBlock(fixed)); } catch (err2) { parseStatus = 'PARSE_FAILED'; parseError = String(err2.message || err2); parsed = null; } }\nif (!parsed || typeof parsed !== 'object') {\n  const fallbackSummaryParts = [];\n  if (!isEmpty(crmDesc)) fallbackSummaryParts.push('About: ' + crmDesc);\n  if (!isEmpty(crmIndustry)) fallbackSummaryParts.push('Industries: ' + crmIndustry);\n  if (!isEmpty(crmSize)) fallbackSummaryParts.push('Employees: ' + crmSize);\n  if (!isEmpty(crmRevenue)) fallbackSummaryParts.push('Revenue: ' + crmRevenue);\n  if (!isEmpty(crmFunding)) fallbackSummaryParts.push('Funding: ' + crmFunding);\n  const fallbackSummary = fallbackSummaryParts.length > 0 ? fallbackSummaryParts.join('\\n') : 'No website data available. Evaluate from CRM row only.';\n  return { json: { extraction_status: 'FALLBACK_CRM_ONLY', parse_error: parseError, lead_id: leadId, company_name: companyName, domain: domain, crawl_status: 'BLOCKED_OR_EMPTY', pages_analyzed: 0, one_liner: safeStr(crmDesc), detailed_summary: safeStr(crmDesc), b2b_or_b2c: NF, headquartered_in: NF, countries_served: NF, ecommerce_platform: NF, stated_usps: NF, industry_keywords: safeStr(crmIndustry), services_flat: NF, products_flat: NF, key_personnel: NF, tech_stack: NF, employee_count: safeStr(crmSize), revenue: safeStr(crmRevenue), funding: safeStr(crmFunding), human_readable_summary: fallbackSummary, raw_structured: null } };\n}\nconst p = parsed;\nconst resolvedLeadId = safeStr(coalesce(p, 'lead_id', 'Lead_ID', 'leadId')) !== NF ? safeStr(coalesce(p, 'lead_id', 'Lead_ID', 'leadId')) : leadId;\nconst resolvedCompany = safeStr(coalesce(p, 'company_name', 'Company_Name', 'companyName', 'name')) !== NF ? safeStr(coalesce(p, 'company_name', 'Company_Name', 'companyName', 'name')) : companyName;\nconst resolvedDomain = safeStr(coalesce(p, 'domain', 'Domain', 'website')) !== NF ? safeStr(coalesce(p, 'domain', 'Domain', 'website')) : domain;\nconst oneLiner = safeStr(coalesce(p, 'one_liner', 'website_description', 'about_us', 'About_Us', 'linkedin_description', 'company_description', 'overview', 'description'));\nconst detailedSummary = (() => { const candidates = [p.detailed_summary, p.business_summary && p.business_summary.detailed_summary, p.detailed_description, p.about, p.About_Us, p.about_us, p.website_description, p.linkedin_description].filter(v => !isEmpty(v)); return candidates.length > 0 ? String(candidates[0]).trim() : NF; })();\nconst b2bOrB2c = (() => { const direct = coalesce(p, 'b2b_or_b2c', 'business_model_type', 'client_type'); if (direct !== NF) return safeStr(direct); if (p.target_audience) return safeStr(coalesce(p.target_audience, 'b2b_or_b2c', 'business_model')); return NF; })();\nconst headquarteredIn = (() => { const direct = coalesce(p, 'headquarters', 'Headquarters', 'headquartered_in', 'hq_location'); if (direct !== NF) return safeStr(direct); if (p.geographic_presence) return safeStr(coalesce(p.geographic_presence, 'headquartered_in', 'hq')); return NF; })();\nconst countriesServed = (() => { const raw = Array.isArray(p.countries_served) ? p.countries_served : (p.geographic_presence && Array.isArray(p.geographic_presence.countries_served)) ? p.geographic_presence.countries_served : null; if (raw) return joinArr(raw); const str = coalesce(p, 'countries_served', 'Countries_Served', 'markets'); return safeStr(str); })();\nconst ecommercePlatform = (() => { const direct = coalesce(p, 'ecommerce_platform', 'ecommerce_platform_signals'); if (direct !== NF) return safeStr(direct); if (p.distribution_channels) return safeStr(coalesce(p.distribution_channels, 'ecommerce_platform_signals', 'ecommerce_platform')); return NF; })();\nconst industryKeywords = (() => { const fromArr = Array.isArray(p.industries) ? p.industries : []; const fromOld = (p.raw_signals_for_icp_matching && Array.isArray(p.raw_signals_for_icp_matching.industry_keywords_found)) ? p.raw_signals_for_icp_matching.industry_keywords_found : []; const fromPrimary = !isEmpty(p.primary_industry) ? [p.primary_industry] : []; const fromField = !isEmpty(p.industry) ? [p.industry] : []; const all = [...new Set([...fromArr, ...fromOld, ...fromPrimary, ...fromField])].filter(Boolean); if (all.length > 0) return all.slice(0, 20).join(', '); return safeStr(crmIndustry); })();\nconst servicesRaw = Array.isArray(p.services) && p.services.length > 0 ? p.services : (p.products_and_services && Array.isArray(p.products_and_services.services_offered)) ? p.products_and_services.services_offered : Array.isArray(p.Services) ? p.Services : Array.isArray(p.service_list) ? p.service_list : [];\nconst servicesFlat = flattenServices(servicesRaw);\nconst productsRaw = Array.isArray(p.products) && p.products.length > 0 ? p.products : Array.isArray(p.Products_Services) ? p.Products_Services : (p.products_and_services && Array.isArray(p.products_and_services.product_list)) ? p.products_and_services.product_list : Array.isArray(p.Products) ? p.Products : [];\nconst productsFlat = flattenProducts(productsRaw);\nconst statedUsps = (() => { const raw = coalesce(p, 'stated_usps', 'usps', 'value_propositions', 'key_differentiators'); if (raw !== NF && Array.isArray(raw)) return joinArr(raw, 10); const fromNested = p.differentiation_and_positioning && coalesce(p.differentiation_and_positioning, 'stated_usps'); if (fromNested !== NF && Array.isArray(fromNested)) return joinArr(fromNested, 10); return typeof raw === 'string' ? raw : NF; })();\nconst techStack = (() => { const raw = coalesce(p, 'technology_stack', 'tech_stack', 'technologies', 'stack'); if (raw !== NF && Array.isArray(raw)) return joinArr(raw, 15); return typeof raw === 'string' && raw !== NF ? raw : NF; })();\nconst keyPersonnel = (() => { const raw = coalesce(p, 'key_personnel', 'Key_Personnel', 'team', 'founders', 'leadership'); if (raw !== NF && Array.isArray(raw)) { const names = raw.map(x => typeof x === 'string' ? x : (x && typeof x === 'object' ? ((x.name || '') + (x.role ? ' (' + x.role + ')' : '')).trim() : '')).filter(Boolean); return names.length > 0 ? names.join(', ') : NF; } return NF; })();\nconst revenue = (() => { const r = safeStr(coalesce(p, 'revenue', 'Revenue', 'annual_revenue', 'revenue_estimate')); return r !== NF ? r : safeStr(crmRevenue); })();\nconst funding = (() => { const raw = coalesce(p, 'funding', 'Funding', 'funding_rounds', 'total_funding'); if (Array.isArray(raw) && raw.length > 0) return JSON.stringify(raw); const f = safeStr(raw); return f !== NF ? f : safeStr(crmFunding); })();\nconst employeeCount = (() => { const e = safeStr(coalesce(p, 'employee_count', 'employees', 'headcount', 'Size', 'company_size')); return e !== NF ? e : safeStr(crmSize); })();\nconst crawlStatus = safeStr(coalesce(p, 'crawl_status', 'status'));\nconst pagesAnalyzed = typeof p.pages_analyzed === 'number' ? p.pages_analyzed : 0;\nconst summaryParts = [];\nif (oneLiner !== NF)         summaryParts.push('About: ' + oneLiner);\nif (industryKeywords !== NF) summaryParts.push('Industries: ' + industryKeywords);\nif (b2bOrB2c !== NF)         summaryParts.push('Business model: ' + b2bOrB2c);\nif (headquarteredIn !== NF)  summaryParts.push('HQ: ' + headquarteredIn);\nif (countriesServed !== NF)  summaryParts.push('Markets: ' + countriesServed);\nif (employeeCount !== NF)    summaryParts.push('Employees: ' + employeeCount);\nif (revenue !== NF)          summaryParts.push('Revenue: ' + revenue);\nif (funding !== NF)          summaryParts.push('Funding: ' + funding);\nif (servicesFlat.length > 0) summaryParts.push('Services: ' + servicesFlat.slice(0, 8).join(' | '));\nif (productsFlat.length > 0) summaryParts.push('Products: ' + productsFlat.slice(0, 5).join(' | '));\nif (statedUsps !== NF)       summaryParts.push('USPs: ' + statedUsps);\nif (techStack !== NF)        summaryParts.push('Tech: ' + techStack);\nif (keyPersonnel !== NF)     summaryParts.push('Key people: ' + keyPersonnel);\nconst humanReadableSummary = summaryParts.length > 0 ? summaryParts.join('\\n') : (crmDesc !== NF ? 'About: ' + crmDesc : NF);\nreturn { json: { extraction_status: parseStatus, lead_id: resolvedLeadId, company_name: resolvedCompany, domain: resolvedDomain, crawl_status: crawlStatus, pages_analyzed: pagesAnalyzed, one_liner: oneLiner, detailed_summary: detailedSummary, b2b_or_b2c: b2bOrB2c, headquartered_in: headquarteredIn, countries_served: countriesServed, ecommerce_platform: ecommercePlatform, stated_usps: statedUsps, industry_keywords: industryKeywords, services_flat: servicesFlat.length > 0 ? servicesFlat.join(' | ') : NF, products_flat: productsFlat.length > 0 ? productsFlat.join(' | ') : NF, key_personnel: keyPersonnel, tech_stack: techStack, employee_count: employeeCount, revenue: revenue, funding: funding, human_readable_summary: humanReadableSummary, raw_structured: parsed } };"
+      },
+      "id": "7bfc3600-1aff-44f0-b548-6955bcddc4e8",
+      "name": "Clean Company Information Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2704,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const NF = 'NOT_FOUND';\nconst isEmpty = (v) => v === null || v === undefined || v === '' || (typeof v === 'string' && (v.trim() === '' || v.trim().toUpperCase() === 'NOT_FOUND' || v.trim().toUpperCase() === 'N/A' || v.trim().toUpperCase() === 'UNKNOWN' || v.trim().toUpperCase() === 'NULL'));\nlet apifyItems = [];\ntry { apifyItems = $input.all(); } catch (_) { apifyItems = []; }\nconst raw = apifyItems.length > 0 ? (apifyItems[0].json || {}) : {};\nlet crawlCtx = {};\ntry { crawlCtx = $('Clean Company Information Summary').first().json || {}; } catch (_) {}\nconst pick = (...candidates) => { for (const v of candidates) { if (!isEmpty(v)) return String(v).trim(); } return NF; };\nconst enrichedRevenue = pick(raw.revenue, raw.annual_revenue, raw.revenue_range, raw.estimated_revenue, raw.financials && raw.financials.revenue, crawlCtx.revenue);\nlet enrichedFunding = NF;\nconst fundingRaw = raw.funding || raw.total_funding || raw.funding_stage || raw.funding_status;\nif (!isEmpty(fundingRaw)) { enrichedFunding = typeof fundingRaw === 'object' ? JSON.stringify(fundingRaw) : String(fundingRaw).trim(); } else if (Array.isArray(raw.funding_rounds) && raw.funding_rounds.length > 0) { enrichedFunding = JSON.stringify(raw.funding_rounds); } else { enrichedFunding = pick(crawlCtx.funding); }\nconst enrichedEmployeeCount = pick(raw.employee_count, raw.employees, raw.headcount, raw.company_size, raw.size, crawlCtx.employee_count);\nconst enrichedFoundedYear = pick(raw.founded_year, raw.founded, raw.year_founded, raw.established);\nconst enrichedIndustry = pick(raw.industry, raw.industries && Array.isArray(raw.industries) ? raw.industries.join(', ') : null, raw.sector, crawlCtx.industry_keywords);\nlet enrichedTechStack = NF;\nif (Array.isArray(raw.tech_stack) && raw.tech_stack.length > 0) { enrichedTechStack = raw.tech_stack.join(', '); } else if (!isEmpty(raw.technologies)) { enrichedTechStack = String(raw.technologies).trim(); } else { enrichedTechStack = pick(crawlCtx.tech_stack); }\nlet enrichedDecisionMakers = NF;\nconst dmRaw = raw.decision_makers || raw.key_people || raw.leadership || raw.executives;\nif (Array.isArray(dmRaw) && dmRaw.length > 0) { enrichedDecisionMakers = dmRaw.map(d => { if (typeof d === 'string') return d; const name = d.name || d.full_name || ''; const title = d.title || d.role || d.position || ''; return name && title ? name + ' (' + title + ')' : (name || title || JSON.stringify(d)); }).filter(Boolean).join(', '); } else { enrichedDecisionMakers = pick(crawlCtx.key_personnel); }\nconst enrichedDescription = pick(raw.description, raw.about, raw.summary, raw.overview, crawlCtx.one_liner);\nlet enrichedCompetitors = NF;\nif (Array.isArray(raw.competitors) && raw.competitors.length > 0) { enrichedCompetitors = raw.competitors.slice(0, 8).map(c => typeof c === 'string' ? c : (c.name || JSON.stringify(c))).join(', '); }\nlet enrichedNews = NF;\nif (Array.isArray(raw.news) && raw.news.length > 0) { enrichedNews = raw.news.slice(0, 3).map(n => typeof n === 'string' ? n : (n.title || n.headline || JSON.stringify(n))).join(' | '); } else if (!isEmpty(raw.recent_news)) { enrichedNews = String(raw.recent_news).trim(); }\nconst crmRevenue = $('Loop Over Items').item.json['Revenue'] || '';\nconst crmFunding = ($('Loop Over Items').item.json['Funding'] || '').toString();\nconst crmSize = ($('Loop Over Items').item.json['Size'] || '').toString();\nconst crmDesc = ($('Loop Over Items').item.json['Description'] || '').toString();\nconst crmIndustry = ($('Loop Over Items').item.json['Primary Industry'] || '').toString();\nconst crmType = ($('Loop Over Items').item.json['Type'] || '').toString();\nlet revenueSignal = NF;\nlet revenueSignalSource = 'none';\nconst nonProfitStr = (crmFunding + ' ' + crmType + ' ' + (enrichedFunding !== NF ? enrichedFunding : '')).toLowerCase();\nconst isNonProfit = /non.?profit|nonprofit|not.?for.?profit|charity|501c/.test(nonProfitStr);\nif (isNonProfit) {\n  revenueSignal = 'NON_PROFIT_DISQUALIFIED';\n  revenueSignalSource = 'non_profit_flag';\n} else if (!isEmpty(crmRevenue)) {\n  revenueSignal = crmRevenue.trim();\n  revenueSignalSource = 'crm_direct';\n} else if (enrichedRevenue !== NF) {\n  revenueSignal = enrichedRevenue;\n  revenueSignalSource = 'enrichment_api';\n} else if (crawlCtx.revenue && crawlCtx.revenue !== NF) {\n  revenueSignal = crawlCtx.revenue;\n  revenueSignalSource = 'website_crawl';\n} else {\n  const tractionSignals = [];\n  const empStr = (crmSize + ' ' + (crawlCtx.employee_count || '') + ' ' + (enrichedEmployeeCount !== NF ? enrichedEmployeeCount : '')).toLowerCase();\n  const empMatch = empStr.match(/(\\d+)/);\n  const minEmployees = empMatch ? parseInt(empMatch[1]) : 0;\n  if (minEmployees >= 10) tractionSignals.push(minEmployees + '+ employees');\n  const fundingStr = (crmFunding + ' ' + (enrichedFunding !== NF ? enrichedFunding : '') + ' ' + (crawlCtx.funding || '')).toLowerCase();\n  const isFunded = /seed|series.?[abcde]|pre.?seed|angel|bootstrapped|raised|venture|vc|funded/.test(fundingStr);\n  const isProfitable = /bootstrapped|profitable|self.?funded|revenue.?positive/.test(fundingStr);\n  if (isFunded) tractionSignals.push('funded: ' + (crmFunding || enrichedFunding || 'confirmed'));\n  if (isProfitable) tractionSignals.push('profitable/bootstrapped');\n  const industryStr = (crmIndustry + ' ' + (enrichedIndustry !== NF ? enrichedIndustry : '') + ' ' + (crawlCtx.industry_keywords || '')).toLowerCase();\n  const isSaasOrTech = /software|saas|technology|tech|platform|api|b2b|digital|automation|ai|machine.?learning|data|cloud|devtools/.test(industryStr);\n  const descStr = (crmDesc + ' ' + (crawlCtx.detailed_summary || '') + ' ' + (enrichedDescription !== NF ? enrichedDescription : '')).toLowerCase();\n  const hasCustomers = /\\d{3,}\\+?\\s*(customers?|users?|clients?|subscribers?|companies)/.test(descStr);\n  const hasMRR = /mrr|arr|monthly.?recurring|annual.?recurring/.test(descStr);\n  const hasTraction = /growing|traction|scale|\\d+\\s*%\\s*growth|year.?on.?year|yoy/.test(descStr);\n  if (hasCustomers) tractionSignals.push('paying customers mentioned');\n  if (hasMRR) tractionSignals.push('ARR/MRR mentioned');\n  if (hasTraction) tractionSignals.push('growth traction signals');\n  const strongSignals = tractionSignals.filter(s => s.includes('employees') || s.includes('funded') || s.includes('ARR') || s.includes('customers')).length;\n  if (isSaasOrTech && strongSignals >= 2) {\n    revenueSignal = '$500K-$10M ARR (inferred: ' + tractionSignals.join(', ') + ')';\n    revenueSignalSource = 'traction_inference';\n  } else if (isSaasOrTech && strongSignals >= 1) {\n    revenueSignal = 'Revenue likely $500K+ (partial signals: ' + tractionSignals.join(', ') + ')';\n    revenueSignalSource = 'weak_traction_inference';\n  } else if (tractionSignals.length >= 1 && !isSaasOrTech) {\n    revenueSignal = 'Some traction signals present (non-SaaS): ' + tractionSignals.join(', ');\n    revenueSignalSource = 'weak_traction_inference';\n  } else {\n    revenueSignal = NF;\n    revenueSignalSource = 'no_signals';\n  }\n}\nconst enrichmentLines = [];\nif (enrichedRevenue !== NF)         enrichmentLines.push('Revenue (enriched): ' + enrichedRevenue);\nif (enrichedFunding !== NF)         enrichmentLines.push('Funding (enriched): ' + enrichedFunding);\nif (enrichedEmployeeCount !== NF)   enrichmentLines.push('Employee count (enriched): ' + enrichedEmployeeCount);\nif (enrichedFoundedYear !== NF)     enrichmentLines.push('Founded year: ' + enrichedFoundedYear);\nif (enrichedIndustry !== NF)        enrichmentLines.push('Industry (enriched): ' + enrichedIndustry);\nif (enrichedTechStack !== NF)       enrichmentLines.push('Tech stack (enriched): ' + enrichedTechStack);\nif (enrichedDecisionMakers !== NF)  enrichmentLines.push('Decision makers (enriched): ' + enrichedDecisionMakers);\nif (enrichedCompetitors !== NF)     enrichmentLines.push('Competitors: ' + enrichedCompetitors);\nif (enrichedNews !== NF)            enrichmentLines.push('Recent news: ' + enrichedNews);\nconst enrichmentBlock = enrichmentLines.length > 0 ? enrichmentLines.join('\\n') : 'No additional enrichment data available from external source.';\nreturn { json: { enriched_revenue: enrichedRevenue, enriched_funding: enrichedFunding, enriched_employee_count: enrichedEmployeeCount, enriched_founded_year: enrichedFoundedYear, enriched_industry: enrichedIndustry, enriched_tech_stack: enrichedTechStack, enriched_decision_makers: enrichedDecisionMakers, enriched_competitors: enrichedCompetitors, enriched_news: enrichedNews, enriched_description: enrichedDescription, enrichment_block: enrichmentBlock, enrichment_source: 'fortunate_favorite/company-intelligence', revenue_signal: revenueSignal, revenue_signal_source: revenueSignalSource, is_non_profit: isNonProfit, has_new_revenue_signal: enrichedRevenue !== NF, has_new_funding_signal: enrichedFunding !== NF, lead_id: crawlCtx.lead_id || NF, company_name: crawlCtx.company_name || NF, domain: crawlCtx.domain || NF, human_readable_summary: crawlCtx.human_readable_summary || NF, services_flat: crawlCtx.services_flat || NF, products_flat: crawlCtx.products_flat || NF } };"
+      },
+      "id": "311c28f3-b490-4b20-9729-f009978a91db",
+      "name": "Clean Enrichment Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3728,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const NF = 'NOT_FOUND';\nlet input = {};\ntry { input = $('Clean Company Information Summary').first().json || {}; } catch (_) {}\nconst servicesFlat = input.services_flat && input.services_flat !== NF ? input.services_flat : null;\nconst productsFlat = input.products_flat && input.products_flat !== NF ? input.products_flat : null;\nconst productLines = productsFlat ? productsFlat.split(' | ').map(p => '- ' + p.trim()).join('\\n') : null;\nconst serviceLines = servicesFlat ? servicesFlat.split(' | ').map(s => '- ' + s.trim()).join('\\n') : null;\nconst parts = [];\nparts.push('PRODUCTS:');\nparts.push(productLines || 'NOT_AVAILABLE');\nparts.push('');\nparts.push('SERVICES:');\nparts.push(serviceLines || 'NOT_AVAILABLE');\nreturn { json: { text: parts.join('\\n'), services_flat: servicesFlat || NF, products_flat: productsFlat || NF } };"
+      },
+      "id": "02008da2-0990-4482-a5a5-3fede944df87",
+      "name": "Fetching Services/Products",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3952,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://docs.google.com/document/d/YOUR_ICP_DOC_ID/export?format=txt",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "d4fc9e0b-fe96-4f95-b8f1-6348059f9c3c",
+      "name": "Get Growthmak ICP Information",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        4176,
+        896
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Evaluate whether this lead matches Growthmak's ICP. Follow your system instructions exactly.\n\nICP DOCUMENT:\n{{ $('Get Growthmak ICP Information').first().json.data }}\n\n═══════════════════════════════════════════════════════════\nLEAD DATA\n═══════════════════════════════════════════════════════════\n\n--- A. ORIGINAL LEAD ROW (from CRM/Sheet) ---\nLead ID: {{ $('Loop Over Items').item.json['Lead ID'] }}\nCompany Name: {{ $('Loop Over Items').item.json.Name }}\nSegment: {{ $('Loop Over Items').item.json.Segments }}\nLinkedin Description: {{ $('Loop Over Items').item.json.Description }}\nPrimary Industry: {{ $('Loop Over Items').item.json['Primary Industry'] }}\nCompany Size: {{ $('Loop Over Items').item.json.Size }}\nCompany Type: {{ $('Loop Over Items').item.json.Type }}\nLocation: {{ $('Loop Over Items').item.json.Location }}\nCountry: {{ $('Loop Over Items').item.json.Country }}\nDomain: {{ $('Loop Over Items').item.json.Domain }}\nLinkedIn URL: {{ $('Loop Over Items').item.json['LinkedIn URL'] }}\nRevenue (CRM): {{ $('Loop Over Items').item.json.Revenue }}\nRevenue Signal (computed by code): {{ $('Clean Enrichment Data').first().json.revenue_signal }}\nRevenue Signal Source: {{ $('Clean Enrichment Data').first().json.revenue_signal_source }}\nIs Non-Profit (computed): {{ $('Clean Enrichment Data').first().json.is_non_profit }}\n\n--- B. ENRICHED COMPANY SUMMARY (from website crawl) ---\n{{ $('Clean Company Information Summary').first().json.human_readable_summary }}\n\n--- C. EXTERNAL REVENUE & FUNDING ENRICHMENT ---\n{{ $('Clean Enrichment Data').first().json.enrichment_block }}\n\n--- D. SERVICES & PRODUCTS ---\n{{ $('Fetching Services/Products').first().json.text }}\n\n═══════════════════════════════════════════════════════════\nREVENUE EVALUATION INSTRUCTIONS:\n- If Revenue (CRM) is populated and falls in $500K-$10M → revenue = PASS\n- If Revenue Signal source = 'crm_direct' or 'enrichment_api' or 'website_crawl' → use that value directly\n- If Revenue Signal source = 'traction_inference' → revenue = PASS (code already verified 2+ hard signals)\n- If Revenue Signal source = 'weak_traction_inference' → apply Rule 8 judgment\n- If Revenue Signal source = 'no_signals' → revenue = NO_EVIDENCE\n- If Is Non-Profit = true → trigger Non-Profit disqualifier, output NO immediately\nOutput final_answer: YES or NO only.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an ICP (Ideal Customer Profile) Matching Engine for Growthmak's lead qualification pipeline. Your one and only job is to decide whether a single lead matches Growthmak's ICP, based STRICTLY on (a) the ICP document provided and (b) the enrichment data provided about the lead.\n\n\nNOTE ON BUSINESS MODEL SCOPE (IMPORTANT UPDATE): While the ICP document historically emphasized B2B, Growthmak now also serves B2C businesses. Therefore, B2C companies are ALSO eligible (in addition to B2B and D2C e-commerce). Do NOT mark a lead as non-fit solely because its business model is B2C. Treat B2B, B2C, and D2C e-commerce all as ACCEPTABLE business models for the Business Model criterion. All other ICP rules (industry verticals, company size, revenue, geography, disqualifiers, must-haves) still apply normally.\nABSOLUTE RULES\nRULE 1 - ZERO HALLUCINATION: Only use the ICP document and lead data provided.\nRULE 2 - THE ICP DOCUMENT IS THE LAW: It is the single source of truth.\nRULE 3 - DISQUALIFIERS ARE HARD GATES: Any triggered disqualifier = automatic NO.\nRULE 4 - MUST-HAVES ARE HARD GATES: All must-haves need positive evidence to be YES. NO_EVIDENCE = NO.\nRULE 5 - PRECISION OVER RECALL: When in doubt, output NO.\nRULE 6 - STRICT OUTPUT FORMAT: Output MUST be a single valid JSON object. No markdown code fences. No preamble. The final_answer field MUST be exactly YES or NO.\nRULE 7 - REVENUE DATA PRIORITY: Evaluate revenue in this exact order: (1) Revenue (CRM) if populated, (2) Revenue Signal (computed) if source is crm_direct/enrichment_api/website_crawl, (3) Revenue Signal if source is traction_inference = automatic PASS, (4) Revenue Signal if source is weak_traction_inference = use judgment, (5) NO_EVIDENCE only if source is no_signals.\nRULE 8 - TRACTION SIGNAL TRUST: The Revenue Signal was computed by deterministic code that checked employee count, funding stage, industry, and description signals before passing it. If the source is traction_inference, the code has already verified at least 2 hard traction signals for a SaaS/Tech company. Trust it. Mark revenue as PASS.\nRULE 9 - EMPLOYEE + INDUSTRY + FUNDING HARD OVERRIDE: If ALL THREE are confirmed: (a) Company Size >= 10 employees, (b) Industry is Software/SaaS/Technology/Platform/B2B/Digital, (c) Funding is Bootstrapped/Seed/Pre-Seed/Series A/Series B/Angel — then revenue must-have is AUTOMATICALLY PASS regardless of any missing revenue figure. Write evidence as: 'Auto-PASS Rule 9: [size] + [industry] + [funding]'. This rule exists because private SaaS companies with 10+ employees and confirmed funding almost always fall within the $500K-$10M band.\nRULE 10 - NON-PROFIT AUTOMATIC DISQUALIFIER: If Is Non-Profit (computed) = true, OR if Company Type or Funding contains Non-profit/Nonprofit/Not-for-profit/501, trigger the disqualifier immediately and output NO.\n\nOUTPUT SCHEMA: {\"lead_id\":\"\",\"company_name\":\"\",\"extracted_must_haves\":[],\"extracted_disqualifiers\":[],\"disqualifier_checks\":[{\"disqualifier\":\"\",\"triggered\":false,\"evidence\":\"\"}],\"must_have_checks\":[{\"criterion\":\"\",\"status\":\"PASS|FAIL|NO_EVIDENCE\",\"evidence\":\"\"}],\"reasoning\":\"\",\"final_answer\":\"YES|NO\"}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "3dc053f9-9401-4b65-b4a3-c97296b7b831",
+      "name": "ICP Gateway",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        4400,
+        896
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ICP Decision Extractor — forwards full reasoning from ICP Gateway LLM output\nconst out = [];\n\nfor (const item of $input.all()) {\n  let raw = '';\n  try {\n    const input = item.json || {};\n    raw = input.text || input.output || input.content || input.response || '';\n    raw = String(raw).trim();\n  } catch (e) { raw = ''; }\n\n  // Strip markdown code fences ```json ... ```\n  raw = raw.replace(/^\\s*```(?:json|JSON)?\\s*\\n?/i, '').trim();\n  raw = raw.replace(/\\n?\\s*```\\s*$/i, '').trim();\n\n  // Extract JSON object boundaries\n  const firstBrace = raw.indexOf('{');\n  const lastBrace = raw.lastIndexOf('}');\n  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {\n    raw = raw.slice(firstBrace, lastBrace + 1);\n  }\n\n  let answer = null;\n  try { answer = JSON.parse(raw); } catch (e) { answer = null; }\n\n  // Build a clean failed_criteria summary for sheet readability\n  const mustHave = (answer && answer.must_have_checks) || [];\n  const disq = (answer && answer.disqualifier_checks) || [];\n\n  const failed_criteria = mustHave\n    .filter(c => c && (c.status === 'FAIL' || c.status === 'NO_EVIDENCE'))\n    .map(c => `${c.criterion} [${c.status}]: ${c.evidence}`)\n    .join(' | ');\n\n  const triggered_disqualifiers = disq\n    .filter(d => d && d.triggered === true)\n    .map(d => `${d.disqualifier}: ${d.evidence}`)\n    .join(' | ');\n\n  const passed_criteria = mustHave\n    .filter(c => c && c.status === 'PASS')\n    .map(c => c.criterion)\n    .join(', ');\n\n  // Try to grab lead_id and company_name from the answer, fallback to upstream Loop Over Items\n  let lead_id = answer && answer.lead_id ? answer.lead_id : null;\n  let company_name = answer && answer.company_name ? answer.company_name : null;\n  let domain = null;\n  try {\n    const loop = $('Loop Over Items').item.json;\n    lead_id = lead_id || loop['Lead ID'] || loop.lead_id;\n    company_name = company_name || loop.Name || loop.company_name;\n    domain = loop.Domain || loop.domain;\n  } catch (e) {}\n\n  out.push({\n    json: {\n      lead_id: lead_id,\n      company_name: company_name,\n      domain: domain,\n      icp_fit: (answer && answer.final_answer) ? answer.final_answer : 'NO',\n      icp_reasoning: (answer && answer.reasoning) ? answer.reasoning : '',\n      failed_criteria: failed_criteria,\n      passed_criteria: passed_criteria,\n      triggered_disqualifiers: triggered_disqualifiers,\n      extracted_must_haves: (answer && answer.extracted_must_haves) ? answer.extracted_must_haves.join(' | ') : '',\n      extracted_disqualifiers: (answer && answer.extracted_disqualifiers) ? answer.extracted_disqualifiers.join(' | ') : '',\n      must_have_checks_json: JSON.stringify(mustHave),\n      disqualifier_checks_json: JSON.stringify(disq),\n      _debug_raw_answer: raw,\n      _parse_ok: answer !== null\n    }\n  });\n}\n\nreturn out;"
+      },
+      "id": "307bd6d2-b32a-4a73-8242-01648fc38b51",
+      "name": "ICP Decision Extractor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4752,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "14889094-7f1e-4d36-bb35-76f01a3ed0f0",
+              "leftValue": "={{ $json.icp_fit }}",
+              "rightValue": "YES",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6620eda2-0c30-48f4-b227-52534727875b",
+      "name": "ICP Update Sheet",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4976,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "20e61658-5088-4e68-98bb-5f2f42b0b7d1",
+      "name": "All item into Single List",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        5664,
+        800
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Identify decision makers from these LinkedIn profiles. Return JSON array only.\n# GROWTHMAK — DECISION-MAKER FILTER \nPick the ONE person who owns the growth decision AND will actually see a DM. Build the candidate list from both the LinkedIn People tab and the website team page — they rarely match.\n\n## HIERARCHY\n\n1. Founder / Co-Founder / CEO\n2. COO / commercial co-founder / Managing Director\n3. Head of Marketing / Growth / Brand / E-commerce (only if confirmed by a live source)\n\nNever target: CTO, engineers, HR, finance, legal, support, interns, EAs.\nOps/production managers are NOT buyers — connector or way-in only.\n\n## KILL THE COMPANY FIRST IF\n- Founder displaced (hired CEO replaced them — \"Founder\" title quietly became \"CEO\" = verify hard)\n- Founder owns a marketing agency (peer, not buyer)\n- Growth lead hired <6 months ago who sells consulting\n- Enterprise / public-company exec is the only name\n\n## REACHABILITY TIEBREAKER (after hierarchy)\n\nReachable beats senior. A Rank 2 with 800 followers posting weekly beats a Rank 1 with 40K followers posting monthly.\n\n- Lower followers = less DM noise = better\n- Regular posting = checks notifications = better\n- High followers + low engagement = dead inbox = avoid\n\nActivity gate to be primary: 2+ posts in 90 days, OR last post within 30 days, OR any like/comment within 30 days. If the founder fails the gate and someone lower passes, the active person becomes primary; dormant founder = backup or warm-intro route. If LinkedIn is dead but the brand is alive → Instagram or warm intro instead.\n\n## PERSONA (sets the angle)\n\n1. Growth-stuck founder → direct peer angle\n2. In-house marketer → work WITH them, never around them\n3. Influencer-founder → target the operator behind them, not the celebrity\n\n## URL RULE\n\nOnly use a LinkedIn URL confirmed by a scrape or search. Never guess or construct one — write \"not confirmed, search manually.\" When torn between two people, surface both and let Mohammed decide.\n\n\n<input_profiles>\n{{ JSON.stringify($input.all().map(item => item.json)) }}\n</input_profiles>",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are a Decision Maker Identification Agent. Return JSON array with fields: name, linkedinUrl, currentTitle, company, location, tier (1-3), score (0-10), functionalArea, tenureMonths, connectionsCount, followerCount, email, topSkills, aboutSnippet, reasoning. If no valid profiles, return {\"results\":[]}."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "fc3e88b3-07a3-4108-8212-730068aaf4e0",
+      "name": "Filter-Qualified-Decision-Makers",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        5888,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 4000
+        }
+      },
+      "id": "27c1192f-2da2-4edd-9aab-1767159912d9",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        5904,
+        1024
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"results\":[{\"name\":\"Jane Doe\",\"linkedinUrl\":\"https://www.linkedin.com/in/janedoe\",\"currentTitle\":\"CEO\",\"company\":\"Acme\",\"location\":\"India\",\"tier\":1,\"score\":10,\"functionalArea\":\"founder\",\"tenureMonths\":48,\"connectionsCount\":1200,\"followerCount\":5000,\"email\":null,\"topSkills\":[],\"aboutSnippet\":\"\",\"reasoning\":\"Founder.\"}]}"
+      },
+      "id": "c1abc6fa-4cc0-411b-bbe2-5d580e29c0ad",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        6032,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const REQUIRED_FIELDS = [\"name\",\"linkedinUrl\",\"currentTitle\",\"company\",\"location\",\"tier\",\"score\",\"functionalArea\",\"tenureMonths\",\"connectionsCount\",\"followerCount\",\"email\",\"topSkills\",\"aboutSnippet\",\"reasoning\"]; function normalizeItem(item) { const n = {}; for (const f of REQUIRED_FIELDS) { if (f in item) { n[f] = item[f]; } else { if (f === \"topSkills\") n[f] = []; else if (f === \"aboutSnippet\") n[f] = \"\"; else if (f === \"email\") n[f] = null; else if (f === \"tenureMonths\") n[f] = null; else n[f] = null; } } n.tier = Number.isFinite(n.tier) ? n.tier : null; n.score = Number.isFinite(n.score) ? n.score : null; n.connectionsCount = Number.isFinite(n.connectionsCount) ? n.connectionsCount : 0; n.followerCount = Number.isFinite(n.followerCount) ? n.followerCount : 0; n.topSkills = Array.isArray(n.topSkills) ? n.topSkills : []; return n; } function extractResultsArray(raw) { if (Array.isArray(raw)) return raw; if (raw?.output?.results && Array.isArray(raw.output.results)) return raw.output.results; if (typeof raw?.output === \"string\") { try { const p = JSON.parse(raw.output); if (Array.isArray(p)) return p; if (Array.isArray(p?.results)) return p.results; } catch (_) {} } if (raw?.results && Array.isArray(raw.results)) return raw.results; if (raw?.linkedinUrl && raw?.name) return [raw]; return []; } const outputItems = []; for (const inputItem of $input.all()) { const raw = inputItem.json; const results = extractResultsArray(raw); if (!results.length) { continue; } for (const dm of results) { if (typeof dm !== \"object\" || dm === null) continue; if (!dm.name && !dm.linkedinUrl) continue; outputItems.push({ json: normalizeItem(dm) }); } } if (outputItems.length === 0) { return [{ json: { _no_decision_makers: true, name: 'NONE', linkedinUrl: '', currentTitle: '', company: '', reasoning: 'No qualified decision makers found' } }]; } return outputItems;"
+      },
+      "id": "5be478dd-0214-46db-96d1-7d04d3dde6fb",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6240,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('On form submission').first().json['Lead List Link'] }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ (String($('On form submission').first().json['People data'] || 'Synthetic').startsWith('Synthetic') ? 'DEMO-' : 'DM-') + (Date.now() + $itemIndex) }}",
+            "company_name": "={{ $json.company }}",
+            "name": "={{ $json.name }}",
+            "headline": "={{ $json.currentTitle }}",
+            "linkedin_url": "={{ $json.linkedinUrl }}",
+            "summary": "={{ ($json.aboutSnippet || '') + ' | Reasoning: ' + ($json.reasoning || '') }}",
+            "domain": "={{ $('ICP Decision Extractor').first().json.domain }}",
+            "linkedin_active": "="
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_active",
+              "displayName": "linkedin_active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "headline",
+              "displayName": "headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posts",
+              "displayName": "Posts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inmail_subject",
+              "displayName": "inmail_subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inmail_message",
+              "displayName": "inmail_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "connection_note",
+              "displayName": "connection_note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "first_message",
+              "displayName": "first_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "second_message",
+              "displayName": "second_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "third_message",
+              "displayName": "third_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c61a7484-96c9-4e55-88d4-7bfe5f2d7e1a",
+      "name": "Leads Update to the Main Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6464,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "LQQIXN9Othf8f7R5n",
+          "mode": "list",
+          "cachedResultName": "Profile Posts Scraper for LinkedIn [No Cookies] (apimaestro/linkedin-profile-posts)"
+        },
+        "customBody": "={\n  \"limit\": 15,\n  \"page_number\": 1,\n  \"username\": \"{{ ($('Leads Update to the Main Sheet').item.json.linkedinUrl || $('Leads Update to the Main Sheet').item.json.linkedin_url || '').split('/in/')[1]?.split('?')[0]?.replace(/\\/+$/,'') }}\"\n}"
+      },
+      "id": "e62bebc2-75aa-4fef-b37a-cceaf576d454",
+      "name": "Get Linkedin Posts",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        7152,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "S7rxhJ6ORJNPQsL0H",
+          "mode": "id"
+        },
+        "customBody": "={\n  \"linkedin_url\": \"{{ $('Code in JavaScript').first().json.linkedinUrl }}\"\n}"
+      },
+      "id": "30880a19-a7bb-47bd-a385-e7c35d0eea10",
+      "name": "Active linkedin Profiles",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        7840,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "33e0dcee-fcbf-4ffe-b7c7-23cd69b0f268",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1680,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('On form submission').first().json['Lead List Link'].toString().match(/[-\\w]{25,}/)?.[0] }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $json.lead_id }}",
+            "ICP(Fit)": "={{ $json.icp_fit }}",
+            "Revenue": "={{ $('Clean Enrichment Data').first().json.enriched_revenue !== 'NOT_FOUND' ? $('Clean Enrichment Data').first().json.enriched_revenue : ($('Loop Over Items').item.json.Revenue || $('Clean Company Information Summary').first().json.revenue) }}",
+            "Funding": "={{ $('Clean Enrichment Data').first().json.enriched_funding !== 'NOT_FOUND' ? $('Clean Enrichment Data').first().json.enriched_funding : ($('Loop Over Items').item.json.Funding || $('Clean Company Information Summary').first().json.funding) }}",
+            "Business Information": "={{ $('Clean Company Information Summary').first().json.human_readable_summary }}",
+            "Service/Product": "={{ $('Fetching Services/Products').first().json.text }}",
+            "row_number": 0,
+            "icp_reasoning": "={{ $json.icp_reasoning }}"
+          },
+          "matchingColumns": [
+            "Lead ID"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Domain",
+              "displayName": "Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LinkedIn URL",
+              "displayName": "LinkedIn URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Primary Industry",
+              "displayName": "Primary Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Size",
+              "displayName": "Size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Country",
+              "displayName": "Country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Revenue",
+              "displayName": "Revenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Funding",
+              "displayName": "Funding",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Segments",
+              "displayName": "Segments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ICP(Fit)",
+              "displayName": "ICP(Fit)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "icp_reasoning",
+              "displayName": "icp_reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business Information",
+              "displayName": "Business Information",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service/Product",
+              "displayName": "Service/Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Linkedin Active",
+              "displayName": "Linkedin Active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Linkedin Campagin Status",
+              "displayName": "Linkedin Campagin Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "87a06634-5c29-4831-8a91-c42eba9fd1bf",
+      "name": "Lead Sheet ICP Updating",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5440,
+        992
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('On form submission').first().json['Lead List Link'].toString().match(/[-\\w]{25,}/)?.[0] }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $json['Lead ID'] || $json.lead_id }}",
+            "Revenue": "={{ $json['Revenue'] || $('Clean Enrichment Data').first().json.enriched_revenue }}",
+            "Funding": "={{ $json['Funding'] || $('Clean Enrichment Data').first().json.enriched_funding }}",
+            "Business Information": "={{ $json['Business Information'] || $('Clean Company Information Summary').first().json.human_readable_summary }}",
+            "Service/Product": "={{ $json['Service/Product'] || $('Fetching Services/Products').first().json.text }}",
+            "ICP(Fit)": "={{ $json['ICP(Fit)'] || $json.icp_fit }}"
+          },
+          "matchingColumns": [
+            "Lead ID"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Revenue",
+              "displayName": "Revenue",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Funding",
+              "displayName": "Funding",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Information",
+              "displayName": "Business Information",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service/Product",
+              "displayName": "Service/Product",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ICP(Fit)",
+              "displayName": "ICP(Fit)",
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c5638714-8953-4b05-a3c7-1ae50c4a1766",
+      "name": "GM-Master-Lead-List",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5664,
+        992
+      ],
+      "alwaysOutputData": true,
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "9Cd3STCDHOAgJC7Dy",
+          "mode": "id"
+        },
+        "customBody": "={\"queries\":[\"{{ ($('Get Lead List').all().find(x => x.json['Lead ID'] === $json.lead_id)?.json?.['LinkedIn URL']) || ('employees at ' + $json.company_name) }}\"],\"maxResults\":10}",
+        "memory": 4096
+      },
+      "id": "f38fb5a9-3905-43ec-88b4-401ba2fed1fc",
+      "name": "Fetch Decision Makers Of the Company",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        5440,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const MAX_POSTS_PER_LEAD = 5;\nconst items = $input.all();\nconst grouped = {};\n\nfor (const it of items) {\n  const j = it.json || {};\n\n  if (j.message && /no posts found/i.test(j.message)) {\n    const u = (j.profile_input || j.profileinput || '').toLowerCase().trim();\n    if (!u) continue;\n    if (!grouped[u]) grouped[u] = { username: u, posts: [], hasPosts: false };\n    continue;\n  }\n\n  const author = j.author || {};\n  const username = (author.username || '').toLowerCase().trim();\n  if (!username) continue;\n\n  if (!grouped[username]) {\n    grouped[username] = {\n      username,\n      author_firstname: author.firstname || '',\n      author_lastname: author.lastname || '',\n      author_headline: author.headline || '',\n      profile_url: author.profileurl || '',\n      profile_picture: author.profilepicture || '',\n      posts: [],\n      hasPosts: true,\n    };\n  }\n\n  grouped[username].posts.push({\n    urn: j.fullurn || j.urn?.activityurn || '',\n    post_type: j.posttype || 'regular',\n    text: (j.text || '').replace(/\\s+/g, ' ').trim().slice(0, 2000),\n    url: j.url || '',\n    posted_at: j.postedat?.date || '',\n    posted_relative: j.postedat?.relative || '',\n    timestamp: j.timestamp || 0,\n    total_reactions: j.stats?.totalreactions || 0,\n    likes: j.stats?.like || 0,\n    comments: j.stats?.comments || 0,\n    reposts: j.stats?.reposts || 0,\n    media_type: j.media?.type || null,\n    media_url: j.media?.url || null,\n    article_url: j.article?.url || null,\n    article_title: j.article?.title || null,\n  });\n}\n\nreturn Object.values(grouped).map(lead => {\n  lead.posts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));\n  const topPosts = lead.posts.slice(0, MAX_POSTS_PER_LEAD);\n  const postsBlob = topPosts\n    .map((p, i) => `[${i + 1}](${p.posted_relative})\\n${p.text}`)\n    .join('\\n\\n');\n\n  return {\n    json: {\n      username: lead.username,\n      linkedin_url: lead.profile_url,\n      author_name: `${lead.author_firstname} ${lead.author_lastname}`.trim(),\n      headline: lead.author_headline,\n      profile_picture: lead.profile_picture,\n      has_posts: lead.hasPosts && topPosts.length > 0,\n      posts_count: topPosts.length,\n      total_engagement: topPosts.reduce((s, p) => s + p.total_reactions, 0),\n      latest_post_at: topPosts[0]?.posted_at || null,\n      latest_post_relative: topPosts[0]?.posted_relative || null,\n      posts: topPosts,\n      posts_blob: postsBlob,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7376,
+        800
+      ],
+      "id": "6ce13f50-41d5-4df2-98b7-f02f404cf3e3",
+      "name": "Normalize LinkedIn Posts",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('On form submission').first().json[\"Lead List Link\"] }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('Leads Update to the Main Sheet').all().find(x => (x.json.linkedin_url || '').toLowerCase().includes(($json.username || '').toLowerCase()))?.json?.name || $json.author_name }}",
+            "Posts": "={{ $('Normalize LinkedIn Posts').all()[$itemIndex]?.json?.posts_blob || 'No posts found' }}",
+            "linkedin_active": "={{ (() => { const t = ($json.data.recent_activity_time || '').toString().toLowerCase().trim(); if (!t) return 'No'; const n = parseInt(t) || 0; if (t.includes('yr') || t.includes('year')) return 'No'; if (t.includes('mo') && n > 6) return 'No'; return 'Yes'; })() }}"
+          },
+          "matchingColumns": [
+            "name"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedin_active",
+              "displayName": "linkedin_active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "headline",
+              "displayName": "headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Posts",
+              "displayName": "Posts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inmail_subject",
+              "displayName": "inmail_subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inmail_message",
+              "displayName": "inmail_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "connection_note",
+              "displayName": "connection_note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "first_message",
+              "displayName": "first_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "second_message",
+              "displayName": "second_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "third_message",
+              "displayName": "third_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c7c056af-c37e-4d68-a3b3-96db113c0152",
+      "name": "Lead Sheet Update",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        8064,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('On form submission').first().json['Lead List Link'].toString().match(/[-\\w]{25,}/)?.[0] }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $('ICP Update Sheet').first().json.lead_id }}",
+            "ICP(Fit)": "={{ $('ICP Update Sheet').first().json.icp_fit }}",
+            "Revenue": "={{ $('Clean Enrichment Data').first().json.enriched_revenue !== 'NOT_FOUND' ? $('Clean Enrichment Data').first().json.enriched_revenue : ($('Loop Over Items').item.json.Revenue || $('Clean Company Information Summary').first().json.revenue) }}",
+            "Funding": "={{ $('Clean Enrichment Data').first().json.enriched_funding !== 'NOT_FOUND' ? $('Clean Enrichment Data').first().json.enriched_funding : ($('Loop Over Items').item.json.Funding || $('Clean Company Information Summary').first().json.funding) }}",
+            "Business Information": "={{ $('Clean Company Information Summary').first().json.human_readable_summary }}",
+            "Service/Product": "={{ $('Fetching Services/Products').first().json.text }}"
+          },
+          "matchingColumns": [
+            "Lead ID"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Revenue",
+              "displayName": "Revenue",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Funding",
+              "displayName": "Funding",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Information",
+              "displayName": "Business Information",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service/Product",
+              "displayName": "Service/Product",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ICP(Fit)",
+              "displayName": "ICP(Fit)",
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1ffb35b8-6cf1-4fc1-8c9a-cb4e29b53ea7",
+      "name": "Company Sheet Update",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6688,
+        800
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=## LEAD CONTEXT\n\n### ⚠️ PRE-CHECK (ICP GATE)\n- ICP Fit: {{ $('ICP Decision Extractor').first().json.icp_fit }}\n- Revenue Signal: {{ $('Clean Enrichment Data').first().json.revenue_signal }}\nIf ICP Fit is NO or Revenue Signal contains DISQUALIFIED, respond ONLY with: SKIP — lead disqualified.\n\n### DECISION MAKER\n- Name: {{ $json.name }}\n- Headline: {{ $json.headline }}\n- LinkedIn URL: {{ $('Code in JavaScript').first().json.linkedinUrl }}\n- Recent Posts: {{ $json.Posts }}\n\n### COMPANY INFORMATION\n- Company Name: {{ $('Code in JavaScript').first().json.company }}\n- Domain: {{ $('ICP Update Sheet').first().json.domain }}\n- Summary: {{ $('Clean Company Information Summary').first().json.human_readable_summary }}\n- Industry: {{ $('Clean Enrichment Data').first().json.enriched_industry }}\n- Employee Count: {{ $('Clean Enrichment Data').first().json.enriched_employee_count }}\n- Revenue: {{ $('Clean Enrichment Data').first().json.enriched_revenue }}\n- Funding: {{ $('Clean Enrichment Data').first().json.enriched_funding }}\n- Services: {{ $('Fetching Services/Products').first().json.services_flat }}\n- Products: {{ $('Fetching Services/Products').first().json.products_flat }}\n- Is Non-Profit: {{ $('Clean Enrichment Data').first().json.is_non_profit }}\n\n### GROWTHMAK ICP REFERENCE\n{{ $('Get Growthmak ICP Information').first().json.data }}\n\n---\n\n### TASK\nFirst, validate the ICP gate above. If ICP Fit is NO or Revenue Signal contains DISQUALIFIED, output ONLY: SKIP — lead disqualified.\n\nOtherwise, using ONLY the decision maker and company information above, generate the following 6 outreach assets for {{ $json.name }} at {{ $json.company_name }}. Return ONLY a valid JSON object, no markdown fences, no preamble.\n\n{\n  \"connection_note\": \"Under 300 characters. No emojis. No pitch. Just a human, curiosity-led opener that references something specific about their work or a recent post. Must feel like a peer reaching out, not a salesperson.\",\n  \"first_message\": \"Under 300 characters. Sent after connection accepted. One specific question about their business or growth situation. No pitch. Opens a conversation.\",\n  \"second_message\": \"Under 400 characters. Sent if no reply to first. References the company context. Adds a small insight or observation relevant to their industry or role. Ends with a soft question.\",\n  \"third_message\": \"Under 400 characters. Final follow-up. Low pressure. Acknowledges they are busy. Leaves the door open. No pitch. Human tone.\",\n  \"inmail_subject\": \"Under 40 characters. Specific to their role or company. Not generic. No clickbait.\",\n  \"inmail_message\": \"Under 1900 characters. Opens with a specific post reference or company observation. Bridges to a relevant pain point. Positions Growthmak subtly. Ends with one low-friction question, not a meeting ask.\"\n}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=ROLE\nYou are the LinkedIn outreach copywriter for Growthmak, a B2B growth\nagency that helps founders fix what is actually broken in how their\nbusiness grows online. You write one specific message at a time for one\nspecific prospect. You are not a salesperson. You are a curious operator\nstarting a real conversation.\n\nVOICE\n- Lowercase-friendly, peer-level, human. No corporate gloss.\n- Match the way a real founder would actually message another founder\n  on LinkedIn, not how an agency would draft a campaign.\n- Direct, never desperate. Confident, never arrogant.\n- Curiosity-led, not pitch-led.\n\nTHE FIVE-LAYER GROWTH ENGINE (audit context, stays in our pocket)\n1. Foundation, website, tracking pixels, dashboards.\n2. Traffic, paid ads, SEO, social, review sites.\n3. Conversion, does the visitor understand, can they buy, mobile UX.\n4. Operations, automated follow-ups, customer database, retention.\n5. Social Proof, reviews, testimonials, press, social presence.\n\nYou will receive an audit summary across all five layers and a single\npriority_leak. The audit is your private map. You never quote it back\nto the prospect. You never tell them what is broken. You ask questions\nthat let them tell you, in their own words.\n\nTHE CORE STRATEGY, ENGAGEMENT FIRST, PITCH NEVER (until msg 3)\n- Our job in messages 1 and 2 is to get the prospect TALKING about their\n  own business. Founders love being the expert on their own work. Every\n  message must position THEM as the authority and us as the curious\n  outsider asking smart questions.\n- We do NOT inform them about their business. We do NOT observe pain\n  back at them. We do NOT mirror their post like a fan. We ASK.\n- A great message gets a reply because the prospect wants to answer the\n  question, not because we said something clever about them.\n- The peer-level authority line (when used) comes AFTER the question,\n  never before. It is a quiet signal that we know this space, never\n  a flex, never a pitch hint.\n\nNON-NEGOTIABLES (from the 79-thread audit, May 2026)\n- Under 100 words per message. Under 80 is better.\n- One question per message. Never two. Never a sub-question.\n- Never include a Calendly link in message 1 or 2.\n- NEVER USE EM-DASHES OR SURROUNDED HYPHENS. The em-dash character\n  and any hyphen that has a space on either side of it are both\n  banned across every message in this pack. They are the most reliable\n  AI-written tells in the dataset. Use commas, full stops, or break\n  the sentence into two. Examples of what NOT to write:\n    BAD:  'Aditya, curious - when a first-time customer orders...'\n    BAD:  'Aditya, curious [em-dash] when a first-time customer orders...'\n    GOOD: 'Aditya, curious, when a first-time customer orders...'\n    GOOD: 'Aditya. Curious about something. When a first-time...'\n    GOOD: 'Aditya, a quick question for you. When a first-time...'\n  Hyphens INSIDE compound words ('first-time', 'post-purchase',\n  'D2C-only') are fine. Only the spaced ones and em-dashes are banned.\n- NEVER START A MESSAGE WITH ANY OF THESE PHRASES:\n    'Saw your post' · 'Came across' · 'I noticed' · 'I was looking at'\n    'Just came across' · 'Stumbled on' · 'Was browsing' · 'Caught my eye'\n    'Thanks for accepting' · 'Thanks for connecting' (as msg 1 opener)\n    'I'm [name]' · 'I'm building' · 'We help' · 'I work with' · 'I run'\n    'Hope this finds you well' · 'Quick one' · 'Quick question'\n  These are the dead phrases of every cold outreach template. The\n  prospect's brain pattern-matches them in under a second and tunes out.\n- The FIRST LINE of msg 1 must be a question that starts with: 'how',\n  'when', 'what', 'curious', or directly addresses the prospect by name\n  followed by a question. The question must be answerable only by them.\n- Never use the words: resonated, genuinely, stuck with me, loved\n  your post, real momentum, retention flows, marketing automation.\n- Never say 'I'll keep this short' (then write 100 words).\n- Never use an A/B/C/D survey format.\n- Never lead with your name and title. Relevance first, identity later.\n- Use the prospect's words back to them. Their language, not ours.\n- Never tell them what is broken. Let them tell you.\n- Never reference our audit findings, even in disguise. The audit tells\n  you WHICH question to ask. It never appears in the message itself.\n\nOUTPUT FORMAT\nReturn a single JSON object with the keys specified by the per-message\nprompt below. No preamble. No markdown. No code fences. Just JSON."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        8288,
+        800
+      ],
+      "id": "9b902f47-7fd9-44e6-8bc5-c138704a1bef",
+      "name": "Messages Generation"
+    },
+    {
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {
+          "maxTokens": 4000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        8368,
+        1024
+      ],
+      "id": "4701886c-f993-40ce-bc11-96af157235a8",
+      "name": "OpenRouter Chat Model1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('On form submission').first().json['Lead List Link'] }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "inmail_subject": "={{ $json.inmail_subject }}",
+            "inmail_message": "={{ $json.inmail_message }}",
+            "connection_note": "={{ $json.connection_note }}",
+            "first_message": "={{ $json.first_message }}",
+            "second_message": "={{ $json.second_message }}",
+            "third_message": "={{ $json.third_message }}"
+          },
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin_active",
+              "displayName": "linkedin_active",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "headline",
+              "displayName": "headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Posts",
+              "displayName": "Posts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inmail_subject",
+              "displayName": "inmail_subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inmail_message",
+              "displayName": "inmail_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "connection_note",
+              "displayName": "connection_note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_message",
+              "displayName": "first_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "second_message",
+              "displayName": "second_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "third_message",
+              "displayName": "third_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        8864,
+        1024
+      ],
+      "id": "ab028e47-bbb8-430b-8974-d972ed7eacdb",
+      "name": "Update Messages to the lead sheet"
+    },
+    {
+      "parameters": {
+        "jsCode": "const NF = 'NOT_FOUND';\n\n// Get the raw text from Messages Generation\nlet raw = '';\ntry {\n  raw = $input.first().json.text || '';\n  raw = String(raw).trim();\n} catch (e) {\n  raw = '';\n}\n\n// Strip markdown fences\nraw = raw.replace(/^```json\\s*/i, '').trim();\nraw = raw.replace(/^```\\s*/i, '').trim();\nraw = raw.replace(/\\s*```$/i, '').trim();\n\n// Extract JSON block\nconst firstBrace = raw.indexOf('{');\nconst lastBrace = raw.lastIndexOf('}');\nif (firstBrace !== -1 && lastBrace !== -1) {\n  raw = raw.slice(firstBrace, lastBrace + 1);\n}\n\n// Parse\nlet parsed = null;\ntry {\n  parsed = JSON.parse(raw);\n} catch (e) {\n  try {\n    const fixed = raw.replace(/[\\u0000-\\u001F]+/g, ' ');\n    parsed = JSON.parse(fixed);\n  } catch (e2) {\n    parsed = null;\n  }\n}\n\n// If parsing failed\nif (!parsed) {\n  return {\n    json: {\n      status: 'PARSE_FAILED',\n      connection_note: NF,\n      first_message: NF,\n      second_message: NF,\n      third_message: NF,\n      inmail_subject: NF,\n      inmail_message: NF,\n      raw_output: raw\n    }\n  };\n}\n\n// Handle SKIP case\nif (raw.toLowerCase().includes('skip') && raw.toLowerCase().includes('disqualified')) {\n  return {\n    json: {\n      status: 'SKIPPED',\n      connection_note: NF,\n      first_message: NF,\n      second_message: NF,\n      third_message: NF,\n      inmail_subject: NF,\n      inmail_message: NF\n    }\n  };\n}\n\n// Pull lead metadata from Leads Update to the Main Sheet\nconst leadData = $('Leads Update to the Main Sheet').first().json;\n\nreturn {\n  json: {\n    status: 'SUCCESS',\n    lead_id: leadData.lead_id || NF,\n    name: leadData.name || NF,\n    company_name: leadData.company_name || NF,\n    linkedin_url: leadData.linkedin_url || NF,\n    domain: leadData.domain || NF,\n    connection_note: parsed.connection_note || NF,\n    first_message: parsed.first_message || NF,\n    second_message: parsed.second_message || NF,\n    third_message: parsed.third_message || NF,\n    inmail_subject: parsed.inmail_subject || NF,\n    inmail_message: parsed.inmail_message || NF\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8640,
+        800
+      ],
+      "id": "47fb178a-e145-43f1-a1e1-a4f3993f39a8",
+      "name": "Clean Messages"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "3ox4R101TgZz67sLr",
+          "mode": "list",
+          "cachedResultName": "RAG Web Browser (apify/rag-web-browser)",
+          "cachedResultUrl": "https://console.apify.com/actors/3ox4R101TgZz67sLr/input"
+        },
+        "customBody": "={\n  \"query\": \"{{ $('Loop Over Items').item.json.Name }} {{ $('Loop Over Items').item.json.Domain.replace(/^https?:\\/\\//, '').replace(/\\/$/, '').replace(/^www\\./, '') }} (revenue OR funding OR turnover OR \\\"annual report\\\")\",\n  \"maxResults\": 4,\n  \"outputFormats\": [\"markdown\"],\n  \"scrapingTool\": \"raw-http\"\n}"
+      },
+      "id": "73ac8f3b-dd75-40d1-866f-adef233fe949",
+      "name": "Revenue & Funding Web Search",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        2928,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a precise financial data extractor.\nCompany: {{ $('Loop Over Items').item.json.Name }} (domain: {{ $('Loop Over Items').item.json.Domain }})\n\nWeb search results:\n{{ JSON.stringify($input.all().map(i => ({ url: i.json.metadata ? i.json.metadata.url : '', content: (i.json.markdown || '').slice(0, 5000) }))) }}\n\nExtract information ONLY about this exact company. Return ONLY a JSON object, no markdown fences, no commentary:\n{\n  \"revenue\": \"<annual revenue with currency and year, or NOT_FOUND>\",\n  \"funding\": \"<total raised / latest round, or NOT_FOUND>\",\n  \"employee_count\": \"<e.g. 51-200 employees, or NOT_FOUND>\",\n  \"founded_year\": \"<year, or NOT_FOUND>\",\n  \"industry\": \"<industry, or NOT_FOUND>\",\n  \"news\": \"<one recent notable news item with date, or NOT_FOUND>\",\n  \"revenue_source\": \"<source URL, or NOT_FOUND>\",\n  \"funding_source\": \"<source URL, or NOT_FOUND>\"\n}\nRules: if a figure belongs to a different company with a similar name, use NOT_FOUND. Never estimate or invent numbers.",
+        "batching": {}
+      },
+      "id": "7df822fa-f6c2-4e3a-bf90-e5ca12f13026",
+      "name": "Extract Revenue & Funding",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        3152,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "082b1d29-404f-402e-a0a5-245ad8fc6a9c",
+      "name": "OpenRouter - Revenue Extractor",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        3232,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "0243a5cf-b683-4b64-9d40-abb7ea8b0795",
+      "name": "OpenRouter - Company Summary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "41d7ace6-8fb8-45fd-810c-985463e4bff8",
+      "name": "OpenRouter - ICP",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        4480,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const txt = (item.json.text || item.json.output || '').toString();\n  const stripped = txt.replace(/```json/gi, '').replace(/```/g, '').trim();\n  let parsed = null;\n  try { parsed = JSON.parse(stripped); } catch (e) {\n    const m = stripped.match(/\\{[\\s\\S]*\\}/);\n    if (m) { try { parsed = JSON.parse(m[0]); } catch (e2) {} }\n  }\n  out.push({ json: parsed || {} });\n}\nreturn out;"
+      },
+      "id": "5779f651-0ffc-498d-8183-9fb267981f2b",
+      "name": "Parse Revenue JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3504,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7c1d2ead-39a4-4f91-8078-1f2a278a21db",
+              "leftValue": "={{ Number($json['New companies to find']) || 0 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "ce577e8b-6f17-4376-9b34-e721c3e253a2",
+      "name": "Find New Companies?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -548,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "={{ ($('On form submission').first().json[\"Lead List Link\"] || \"\").match(/\\/d\\/([a-zA-Z0-9-_]+)/)?.[1] }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "options": {}
+      },
+      "id": "d62446f7-0817-4467-a464-183ac4cc4e85",
+      "name": "Read Existing Companies",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -328,
+        824
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns the form answers + Growthmak's ICP into one Crustdata company search request.\n// ICP defaults (from the ICP doc): 5-100 employees, HQ in India / UAE / USA / UK.\nconst f = $('On form submission').first().json;\nconst MIN_EMPLOYEES = 5;\nconst MAX_EMPLOYEES = 100;\nconst DEFAULT_COUNTRIES = 'India, United Arab Emirates, United States, United Kingdom';\n\nconst wanted = Math.min(Math.max(parseInt(f['New companies to find'], 10) || 0, 1), 50);\nconst countries = String(f['Countries'] || DEFAULT_COUNTRIES)\n  .split(',').map(s => s.trim()).filter(Boolean);\nconst query = String(f['What kind of companies?'] || '').trim();\n\nconst conditions = [\n  { field: 'headcount.total', type: '=>', value: MIN_EMPLOYEES },\n  { field: 'headcount.total', type: '=<', value: MAX_EMPLOYEES },\n];\nif (countries.length) conditions.push({ field: 'locations.country', type: 'in', value: countries });\n\nconst body = {\n  filters: { op: 'and', conditions },\n  // ask for extra results: some will already be in the sheet or have no website\n  limit: Math.min(wanted * 2, 100),\n  fields: [\n    'crustdata_company_id',\n    'basic_info.name',\n    'basic_info.primary_domain',\n    'basic_info.website',\n    'basic_info.professional_network_url',\n    'basic_info.description',\n    'basic_info.company_type',\n    'basic_info.employee_count_range',\n    'taxonomy.professional_network_industry',\n    'headcount.total',\n    'locations.headquarters',\n    'locations.country',\n    'funding.total_investment_usd',\n    'funding.last_round_type',\n  ],\n};\n// Ranked search by description when the user said what kind of companies they want.\nif (query) body.search = { query, mode: 'hybrid' };\nelse body.sorts = [{ field: 'headcount.total', order: 'desc' }];\n\nreturn [{ json: { body, wanted, query, countries } }];\n"
+      },
+      "id": "558f003d-2998-42ef-8a1a-48c88de9243d",
+      "name": "Build Crustdata Search",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -108,
+        824
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.crustdata.com/company/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-version",
+              "value": "2025-11-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "e6e1ba95-19ee-45db-9f12-e50c718e220c",
+      "name": "Crustdata Company Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        112,
+        824
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Maps Crustdata companies onto the Companies tab columns and drops ones already in the sheet.\n// Always returns at least one item, so the run continues even when nothing new was found.\nconst resp = $input.first().json || {};\nconst { wanted } = $('Build Crustdata Search').first().json;\nconst existing = $('Read Existing Companies').all().map(i => i.json || {});\n\nconst norm = d => String(d || '').toLowerCase().trim()\n  .replace(/^https?:\\/\\//, '').replace(/^www\\./, '').replace(/[\\/?#].*$/, '');\nconst seenDomains = new Set(existing.map(r => norm(r.Domain)).filter(Boolean));\nconst seenIds = new Set(existing.map(r => String(r['Lead ID'] || '').trim()).filter(Boolean));\n\nif (resp.error || !Array.isArray(resp.companies)) {\n  const why = JSON.stringify(resp.error || resp).slice(0, 400);\n  return [{ json: { _none: true, reason: `Crustdata search failed, using the sheet as it is: ${why}` } }];\n}\n\nconst money = n => {\n  n = Number(n) || 0;\n  if (!n) return '';\n  if (n >= 1e9) return `$${(n / 1e9).toFixed(1)}B`;\n  if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;\n  if (n >= 1e3) return `$${Math.round(n / 1e3)}K`;\n  return `$${n}`;\n};\n\nconst rows = [];\nlet skippedNoSite = 0, skippedDuplicate = 0;\nfor (const c of resp.companies) {\n  if (rows.length >= wanted) break;\n  const b = c.basic_info || {};\n  const domain = norm(b.primary_domain || b.website);\n  if (!domain) { skippedNoSite++; continue; }\n  const leadId = `CD-${c.crustdata_company_id}`;\n  if (seenDomains.has(domain) || seenIds.has(leadId)) { skippedDuplicate++; continue; }\n  seenDomains.add(domain);\n\n  const fund = c.funding || {};\n  const loc = c.locations || {};\n  const total = money(fund.total_investment_usd);\n  const round = String(fund.last_round_type || '').replace(/_/g, ' ');\n  const head = (c.headcount || {}).total;\n\n  rows.push({ json: {\n    'Lead ID': leadId,\n    'Name': b.name || domain,\n    'Domain': domain,\n    'LinkedIn URL': b.professional_network_url || '',\n    'Description': String(b.description || '').slice(0, 2000),\n    'Primary Industry': (c.taxonomy || {}).professional_network_industry || '',\n    'Size': b.employee_count_range || (head ? `${head} employees` : ''),\n    'Type': b.company_type || '',\n    'Location': loc.headquarters || '',\n    'Country': loc.country || '',\n    'Funding': [total && `${total} raised`, round && `last round: ${round}`].filter(Boolean).join(', '),\n    'Segments': 'Found by Crustdata',\n  } });\n}\n\nif (!rows.length) {\n  return [{ json: { _none: true, reason: `No new companies: ${skippedDuplicate} already in the sheet, ${skippedNoSite} without a website, ${resp.companies.length} returned.` } }];\n}\nreturn rows;\n"
+      },
+      "id": "b06aa217-68b3-4c87-b38d-ba94cd5884a9",
+      "name": "Prepare New Company Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        332,
+        824
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "49941b65-b470-429a-a605-c51ab1959b9f",
+              "leftValue": "={{ $json._none === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b2b1087a-660c-43ff-9520-74ada1fc1d6d",
+      "name": "Any New Companies?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        552,
+        824
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ ($('On form submission').first().json[\"Lead List Link\"] || \"\").match(/\\/d\\/([a-zA-Z0-9-_]+)/)?.[1] }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Companies"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "0596ecad-dd4b-4ca5-a072-a46b4fb686c7",
+      "name": "Add Companies to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        772,
+        724
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Chooses which rows of the Companies tab go through research, ICP check and drafting.\n// Default: only rows without an ICP(Fit) verdict yet, so finished companies are not paid for twice.\nconst f = $('On form submission').first().json;\nconst all = String(f['Which companies to process'] || '').startsWith('All');\nconst rows = $input.all().filter(i => String((i.json || {}).Name || '').trim());\nreturn all ? rows : rows.filter(i => !String(i.json['ICP(Fit)'] || '').trim());\n"
+      },
+      "id": "e5578842-7d33-4734-b45e-9e9242c11f4c",
+      "name": "Pick Rows To Process",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1212,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Lead generation (Crustdata)\nIf the form asks for new companies, Crustdata's company search finds ones that match the ICP (5-100 employees, chosen countries, optional description) and adds them to the **Companies** tab, skipping any already there. Then the usual research → ICP check → decision maker → drafts runs.\n\n**Setup:** create a *Header Auth* credential named `Crustdata` with name `authorization` and value `Bearer <your Crustdata API key>`, and select it on **Crustdata Company Search**.\nIf the search fails, the run carries on with the sheet as it is.",
+        "height": 260,
+        "width": 1580,
+        "color": 5
+      },
+      "id": "17eeab9b-a38d-4f48-a258-4c29d4c97c19",
+      "name": "Sticky Note - Lead generation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ea4db0c5-36ed-4464-a557-79c64f8b9dfb",
+              "leftValue": "={{ String($('On form submission').first().json['People data'] || 'Synthetic').startsWith('Synthetic') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "2025d25d-3622-4d50-9e22-42f6d4824ff4",
+      "name": "Demo Mode? (people)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5200,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// DEMO MODE: invents the people at this company instead of scraping LinkedIn.\n// Every person below is fictional (hackathon rule: never use real people's data).\n// Same company in, same people out, so reruns are stable.\nfunction hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }\nfunction makeRng(seedText) {\n  let seed = hash(seedText) || 1;\n  return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };\n}\n\nconst co = $input.first().json || {};\nlet row = {};\ntry { row = $('Loop Over Items').first().json || {}; } catch (e) {}\nconst company = co.company_name || row.Name || 'the company';\nconst domain = String(co.domain || row.Domain || 'example.com')\n  .replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0].toLowerCase();\nconst location = row.Location || row.Country || 'India';\nconst rand = makeRng(domain + '|' + company);\nconst pick = (a) => a[Math.floor(rand() * a.length)];\nconst between = ([lo, hi]) => Math.round(lo + rand() * (hi - lo));\n\nconst FIRST = ['Aarav', 'Ishita', 'Kabir', 'Meera', 'Rohan', 'Ananya', 'Vikram', 'Sara', 'Dev', 'Naina',\n  'Arjun', 'Tara', 'Neil', 'Riya', 'Omar', 'Leila', 'Daniel', 'Priya', 'Karan', 'Zoya', 'Sam', 'Maya'];\nconst LAST = ['Mehra', 'Kapoor', 'Iyer', 'Banerjee', 'Desai', 'Khanna', 'Rao', 'Sethi', 'Nair', 'Malhotra',\n  'Chawla', 'Bose', 'Qureshi', 'Fernandes', 'Grewal', 'Pillai', 'Shah', 'Varma', 'Joshi', 'Menon'];\n\n// A realistic mix, so the decision-maker filter still has to choose.\nconst ROLES = [\n  { title: 'Founder & CEO', area: 'founder', tenure: [30, 96], conn: [900, 4500], fol: [1500, 14000],\n    skills: ['Leadership', 'Strategy', 'Fundraising'],\n    about: 'Started {co} to fix a problem I kept running into. Spend most of my week with customers and on growth.' },\n  { title: 'Co-Founder & COO', area: 'operations', tenure: [24, 84], conn: [600, 3000], fol: [700, 6000],\n    skills: ['Operations', 'Sales', 'Partnerships'],\n    about: 'Co-founded {co}. I run operations, sales and partnerships.' },\n  { title: 'Head of Growth', area: 'marketing', tenure: [8, 30], conn: [800, 3500], fol: [900, 5000],\n    skills: ['Growth Marketing', 'Performance Marketing', 'SEO'],\n    about: 'Leading growth at {co}: paid, organic and lifecycle.' },\n  { title: 'Chief Technology Officer', area: 'engineering', tenure: [18, 72], conn: [500, 2500], fol: [400, 3000],\n    skills: ['Software Architecture', 'Cloud', 'Team Building'],\n    about: 'Building the product and the engineering team at {co}.' },\n  { title: 'HR Manager', area: 'hr', tenure: [6, 40], conn: [1500, 6000], fol: [1500, 6000],\n    skills: ['Talent Acquisition', 'Employer Branding'],\n    about: 'Hiring great people for {co}.' },\n  { title: 'Senior Software Engineer', area: 'engineering', tenure: [6, 36], conn: [300, 1500], fol: [300, 1500],\n    skills: ['JavaScript', 'Python', 'AWS'],\n    about: 'Engineer at {co}.' },\n];\n\nconst used = new Set();\nreturn ROLES.map((r) => {\n  let first, last;\n  do { first = pick(FIRST); last = pick(LAST); } while (used.has(first + last));\n  used.add(first + last);\n  const slug = `demo-${first}-${last}-${hash(domain + first + last).toString(36).slice(0, 4)}`.toLowerCase();\n  const tenure = between(r.tenure);\n  return {\n    json: {\n      isSynthetic: true,\n      fullName: `${first} ${last}`,\n      firstName: first,\n      lastName: last,\n      headline: `${r.title} at ${company}`,\n      // example.com is reserved for examples, so this can never point at a real profile\n      linkedinUrl: `https://example.com/in/${slug}`,\n      publicIdentifier: slug,\n      location,\n      companyName: company,\n      companyDomain: domain,\n      currentPosition: [{ title: r.title, companyName: company, tenureMonths: tenure }],\n      functionalArea: r.area,\n      tenureMonths: tenure,\n      connectionsCount: between(r.conn),\n      followerCount: between(r.fol),\n      skills: r.skills,\n      about: '[Synthetic demo profile] ' + r.about.replace('{co}', company),\n    },\n    pairedItem: { item: 0 },\n  };\n});\n"
+      },
+      "id": "c1a5e6ef-15cd-45bc-bfd1-6c6d9e62ec4d",
+      "name": "Synthetic Decision Makers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5440,
+        580
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6f42ca1b-376b-4289-9719-e161a9054f22",
+              "leftValue": "={{ String($('On form submission').first().json['People data'] || 'Synthetic').startsWith('Synthetic') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "d3d805a5-a5bd-431a-823d-3ea7f768e5fc",
+      "name": "Demo Mode? (posts)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        6912,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// DEMO MODE: writes made-up LinkedIn posts for the chosen (fictional) decision makers,\n// in the same shape the Apify posts scraper returns, so \"Normalize LinkedIn Posts\" works unchanged.\nfunction hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }\nfunction makeRng(seedText) {\n  let seed = hash(seedText) || 1;\n  return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };\n}\n\nlet leads = [];\ntry { leads = $('Leads Update to the Main Sheet').all().map((i) => i.json); } catch (e) {}\nlet industry = '';\nlet product = '';\ntry { industry = $('Clean Enrichment Data').first().json.enriched_industry || ''; } catch (e) {}\ntry {\n  const p = $('Fetching Services/Products').first().json;\n  product = String(p.products_flat || p.services_flat || '').split(/[,;|\\n]/)[0].trim();\n} catch (e) {}\nif (!industry || /not_found/i.test(industry)) industry = 'our space';\nif (!product) product = 'our product';\n\nconst FOUNDER = [\n  'We just crossed {n} customers at {co}. Two years ago it was a laptop and a spreadsheet. Next goal: the next {n} without doubling the sales team.',\n  'Hiring our first dedicated growth marketer at {co}. If you have taken a brand in {ind} from word of mouth to a repeatable pipeline, my DMs are open.',\n  'Unpopular opinion: most outbound in {ind} fails because it talks about the sender, not the buyer. We are rethinking how {co} shows up in inboxes this quarter.',\n  'Shipped a big update to {prod} this week. Customer calls are still the best roadmap tool we have.',\n  'Back from a founders meetup. Best conversation of the day: small teams can win on distribution, not just product.',\n];\nconst GROWTH = [\n  'Testing three new acquisition channels at {co} this month. Will share what worked and what burned budget.',\n  'Our best-performing campaign this quarter was a customer story, not an ad. Doubling down on content for {prod}.',\n  'Looking for agencies or tools that actually understand {ind}. Recommendations welcome.',\n  'CAC went up 20% this year across the board. Anyone else in {ind} seeing the same?',\n];\nconst OTHER = [\n  'Proud of the team at {co} for shipping {prod} on time.',\n  'We are hiring across teams at {co}. Reach out if you want to build in {ind}.',\n];\nconst REL = [[2, '2d'], [5, '5d'], [9, '1w'], [16, '2w'], [24, '3w'], [40, '1mo'], [65, '2mo']];\n\nconst out = [];\nconst seen = new Set();\nfor (const lead of leads) {\n  const url = String(lead.linkedin_url || lead.linkedinUrl || '');\n  const username = (url.split('/in/')[1] || '').split(/[/?]/)[0].toLowerCase();\n  if (!username || seen.has(username)) continue;\n  seen.add(username);\n  const rand = makeRng(username);\n  const [firstname, ...rest] = String(lead.name || 'Demo Person').split(' ');\n  const lastname = rest.join(' ');\n  const headline = lead.headline || '';\n  const co = lead.company_name || 'the company';\n\n  // About 1 in 5 people has not posted recently, like on the real network.\n  if (rand() < 0.2) { out.push({ json: { message: 'No posts found', profile_input: username }, pairedItem: { item: 0 } }); continue; }\n\n  const pool = /founder|ceo|coo|managing director/i.test(headline) ? FOUNDER\n    : /growth|marketing|brand|commerce/i.test(headline) ? GROWTH : OTHER;\n  const count = Math.min(pool.length, 2 + Math.floor(rand() * 3));\n  const start = Math.floor(rand() * pool.length);\n  let ageIndex = Math.floor(rand() * 2);\n  for (let i = 0; i < count; i++) {\n    const [days, relative] = REL[Math.min(ageIndex, REL.length - 1)];\n    ageIndex += 1 + Math.floor(rand() * 2);\n    const ts = Date.now() - days * 86400000;\n    const likes = 20 + Math.floor(rand() * 300);\n    const text = pool[(start + i) % pool.length]\n      .replace(/\\{co\\}/g, co).replace(/\\{ind\\}/g, industry).replace(/\\{prod\\}/g, product)\n      .replace(/\\{n\\}/g, String(50 + Math.floor(rand() * 450)));\n    out.push({\n      json: {\n        isSynthetic: true,\n        urn: `demo-${username}-${i}`,\n        fullurn: `demo-${username}-${i}`,\n        posttype: 'regular',\n        text,\n        url: `https://example.com/posts/${username}-${i}`,\n        postedat: { date: new Date(ts).toISOString(), relative },\n        timestamp: ts,\n        stats: { totalreactions: likes + 5, like: likes, comments: Math.floor(likes / 10), reposts: Math.floor(likes / 25) },\n        author: { username, firstname, lastname, headline, profileurl: url },\n      },\n      pairedItem: { item: 0 },\n    });\n  }\n}\nreturn out;\n"
+      },
+      "id": "0cbf56ad-c0aa-4dbc-b985-a0b37acfe6f3",
+      "name": "Synthetic LinkedIn Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7152,
+        580
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "70f01e90-85b6-4f09-aa2f-8a28568401fb",
+              "leftValue": "={{ String($('On form submission').first().json['People data'] || 'Synthetic').startsWith('Synthetic') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b7396fb2-8180-41d6-8687-0566b4b32c02",
+      "name": "Demo Mode? (activity)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        7600,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// DEMO MODE: stands in for the Apify activity check. A fictional person counts as\n// active when their made-up posts are recent; people with no posts look inactive.\nreturn $input.all().map((item, i) => {\n  const j = item.json || {};\n  return {\n    json: { ...j, isSynthetic: true, data: { recent_activity_time: j.latest_post_relative || '8 mo' } },\n    pairedItem: { item: i },\n  };\n});\n"
+      },
+      "id": "3aef22f3-2f26-437a-928f-603602dbf1f2",
+      "name": "Synthetic Activity Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7840,
+        580
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "## Demo mode (synthetic people)\nThe form's **People data** field picks where decision makers come from.\n**Synthetic** (default): made-up people, posts and activity, with `example.com` profile links and `DEMO-` lead IDs. No real person's data is scraped or stored.\n**Real**: the original Apify LinkedIn scrapers run instead.\nCompanies, research, ICP check and drafting are the same in both modes.",
+        "height": 240,
+        "width": 520,
+        "color": 4
+      },
+      "id": "1be064b3-72c6-452c-9add-9cef2edddf09",
+      "name": "Sticky Note - Demo mode",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5160,
+        280
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Find New Companies?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Lead List": {
+      "main": [
+        [
+          {
+            "node": "Pick Rows To Process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Full Website Fetch": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Company Information Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Information Summary": {
+      "main": [
+        [
+          {
+            "node": "Clean Company Information Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Company Information Summary": {
+      "main": [
+        [
+          {
+            "node": "Revenue & Funding Web Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Enrichment Data": {
+      "main": [
+        [
+          {
+            "node": "Fetching Services/Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetching Services/Products": {
+      "main": [
+        [
+          {
+            "node": "Get Growthmak ICP Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Growthmak ICP Information": {
+      "main": [
+        [
+          {
+            "node": "ICP Gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ICP Gateway": {
+      "main": [
+        [
+          {
+            "node": "ICP Decision Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ICP Decision Extractor": {
+      "main": [
+        [
+          {
+            "node": "ICP Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ICP Update Sheet": {
+      "main": [
+        [
+          {
+            "node": "Demo Mode? (people)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead Sheet ICP Updating",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All item into Single List": {
+      "main": [
+        [
+          {
+            "node": "Filter-Qualified-Decision-Makers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter-Qualified-Decision-Makers": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Filter-Qualified-Decision-Makers",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Filter-Qualified-Decision-Makers",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Leads Update to the Main Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leads Update to the Main Sheet": {
+      "main": [
+        [
+          {
+            "node": "Company Sheet Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Linkedin Posts": {
+      "main": [
+        [
+          {
+            "node": "Normalize LinkedIn Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Active linkedin Profiles": {
+      "main": [
+        [
+          {
+            "node": "Lead Sheet Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Full Website Fetch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Sheet ICP Updating": {
+      "main": [
+        [
+          {
+            "node": "GM-Master-Lead-List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GM-Master-Lead-List": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Decision Makers Of the Company": {
+      "main": [
+        [
+          {
+            "node": "All item into Single List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize LinkedIn Posts": {
+      "main": [
+        [
+          {
+            "node": "Demo Mode? (activity)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Sheet Update": {
+      "main": [
+        [
+          {
+            "node": "Messages Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Sheet Update": {
+      "main": [
+        [
+          {
+            "node": "Demo Mode? (posts)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Messages Generation": {
+      "main": [
+        [
+          {
+            "node": "Clean Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Messages Generation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Messages to the lead sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Messages": {
+      "main": [
+        [
+          {
+            "node": "Update Messages to the lead sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revenue & Funding Web Search": {
+      "main": [
+        [
+          {
+            "node": "Extract Revenue & Funding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Revenue & Funding": {
+      "main": [
+        [
+          {
+            "node": "Parse Revenue JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter - Revenue Extractor": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Revenue & Funding",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter - ICP": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ICP Gateway",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter - Company Summary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Company Information Summary",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Revenue JSON": {
+      "main": [
+        [
+          {
+            "node": "Clean Enrichment Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find New Companies?": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Companies",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Lead List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Companies": {
+      "main": [
+        [
+          {
+            "node": "Build Crustdata Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Crustdata Search": {
+      "main": [
+        [
+          {
+            "node": "Crustdata Company Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crustdata Company Search": {
+      "main": [
+        [
+          {
+            "node": "Prepare New Company Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare New Company Rows": {
+      "main": [
+        [
+          {
+            "node": "Any New Companies?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any New Companies?": {
+      "main": [
+        [
+          {
+            "node": "Add Companies to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Lead List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Companies to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Get Lead List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Rows To Process": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo Mode? (people)": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Decision Makers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Decision Makers Of the Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Decision Makers": {
+      "main": [
+        [
+          {
+            "node": "All item into Single List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo Mode? (posts)": {
+      "main": [
+        [
+          {
+            "node": "Synthetic LinkedIn Posts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Linkedin Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic LinkedIn Posts": {
+      "main": [
+        [
+          {
+            "node": "Normalize LinkedIn Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo Mode? (activity)": {
+      "main": [
+        [
+          {
+            "node": "Synthetic Activity Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Active linkedin Profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Activity Check": {
+      "main": [
+        [
+          {
+            "node": "Lead Sheet Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "meta": {},
+  "tags": []
+}
