@@ -131,7 +131,7 @@ python tools/sanitize.py my-export.json workflow/gmout-b1.json
   - `apify/rag-web-browser` for the revenue and funding web search
   - LinkedIn actors in real mode only
 - **[OpenRouter](https://openrouter.ai):**
-  - `google/gemini-2.5-flash` for the summary, revenue extraction and ICP check
+  - `google/gemini-3.8-flash` for the summary, revenue extraction and ICP check
   - `anthropic/claude-sonnet-4.6` for choosing the decision maker and drafting messages
 - **Google Sheets / Google Docs:** the lead database and the ICP document
 

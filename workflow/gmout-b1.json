@@ -1567,7 +1567,9 @@
       "position": [
         2928,
         896
-      ]
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -1586,7 +1588,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.5-flash",
+        "model": "google/gemini-3.8-flash",
         "options": {
           "temperature": 0
         }
@@ -1602,7 +1604,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.5-flash",
+        "model": "google/gemini-3.8-flash",
         "options": {
           "temperature": 0
         }
@@ -1618,7 +1620,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.5-flash",
+        "model": "google/gemini-3.8-flash",
         "options": {
           "temperature": 0
         }
